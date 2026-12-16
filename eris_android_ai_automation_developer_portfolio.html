@@ -1,0 +1,1962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eris — Android App, AI &amp; Telegram Automation Developer</title>
+  <meta name="description" content="Portfolio of Eris — Android App Developer (Google Play Store), AI Chatbot &amp; Web Builder, and 24/7 Telegram Automation Engineer." />
+  <style>
+    :root {
+      --bg-page: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F1F5F9;
+      --border-light: #E2E8F0;
+      --border-hover: #93C5FD;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --accent-blue: #2563EB;
+      --accent-blue-dark: #1D4ED8;
+      --accent-blue-soft: #EFF6FF;
+      --accent-emerald: #059669;
+      --accent-emerald-dark: #047857;
+      --accent-emerald-soft: #ECFDF5;
+      --accent-amber-soft: #FEF3C7;
+      --accent-amber: #B45309;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 4px 10px -4px rgba(15, 23, 42, 0.03);
+      --shadow-lg: 0 18px 36px -10px rgba(37, 99, 235, 0.14);
+      --radius-md: 12px;
+      --radius-lg: 18px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      width: 100%;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Subtle Entrance Animation */
+    @keyframes fadeUpIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-in {
+      opacity: 1;
+      animation: fadeUpIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .delay-1 { animation-delay: 0.08s; }
+
+    /* Sticky Glassmorphism Header */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 66px;
+      gap: 12px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.32rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent-blue), #3B82F6);
+      color: #FFFFFF;
+      font-size: 1rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: color 0.18s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-blue);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* EN | ID Toggle Pill */
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 999px;
+      padding: 3px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--accent-blue);
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.26);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--radius-md);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+      max-width: 100%;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent-blue);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.22);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-blue-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-emerald {
+      background: var(--accent-emerald);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(5, 150, 105, 0.22);
+    }
+
+    .btn-emerald:hover {
+      background: var(--accent-emerald-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--text-primary);
+      border-color: #CBD5E1;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
+      transform: translateY(-2px);
+    }
+
+    .btn-sm {
+      padding: 8px 13px;
+      font-size: 0.8rem;
+      border-radius: 10px;
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 7px;
+      cursor: pointer;
+      color: var(--text-primary);
+    }
+
+    .mobile-drawer {
+      display: none;
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border-light);
+      padding: 12px 20px 16px;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+    }
+
+    .mobile-drawer a {
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .mobile-drawer a:hover {
+      background: var(--bg-subtle);
+      color: var(--accent-blue);
+    }
+
+    /* Live Pulse Dot */
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-emerald);
+      box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.55);
+      animation: pulseRing 2s infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.55); }
+      70% { box-shadow: 0 0 0 6px rgba(5, 150, 105, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(5, 150, 105, 0); }
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background-color: var(--bg-page);
+      background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+      background-size: 24px 24px;
+      border-bottom: 1px solid var(--border-light);
+      padding: 54px 0 60px;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.86) 0%, rgba(248, 250, 252, 0.95) 100%);
+      pointer-events: none;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(74px);
+      pointer-events: none;
+      opacity: 0.6;
+      z-index: 1;
+      animation: floatOrb 9s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 360px;
+      height: 360px;
+      background: #DBEAFE;
+      top: -110px;
+      right: -70px;
+    }
+
+    .orb-2 {
+      width: 320px;
+      height: 320px;
+      background: #D1FAE5;
+      bottom: -90px;
+      left: -60px;
+      animation-delay: 2.5s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-20px, 22px) scale(1.06); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-emerald-soft);
+      border: 1px solid #A7F3D0;
+      color: var(--accent-emerald);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 13px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .hero-title {
+      font-size: clamp(1.95rem, 4.4vw, 3.05rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.18;
+      color: var(--text-primary);
+    }
+
+    .hero-title .name-accent {
+      color: var(--accent-blue);
+    }
+
+    .role-line {
+      display: block;
+      margin-top: 4px;
+      min-height: 1.25em;
+      color: var(--accent-blue);
+      font-size: clamp(1.38rem, 3.2vw, 2.2rem);
+    }
+
+    .typing-cursor {
+      display: inline-block;
+      width: 3px;
+      height: 0.9em;
+      margin-left: 3px;
+      vertical-align: middle;
+      background-color: var(--accent-blue);
+      animation: blinkCursor 0.85s step-end infinite;
+    }
+
+    @keyframes blinkCursor {
+      50% { opacity: 0; }
+    }
+
+    .hero-bio {
+      margin-top: 14px;
+      font-size: 0.98rem;
+      color: var(--text-secondary);
+      max-width: 670px;
+      line-height: 1.65;
+    }
+
+    .hero-actions {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* 4-Card Compact Metrics Grid (2x2 on Mobile, 4x1 on Desktop) */
+    .stats-grid {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 769px) {
+      .stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+      }
+    }
+
+    .stat-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-hover);
+      box-shadow: var(--shadow-md);
+    }
+
+    .stat-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .stat-title.blue { color: var(--accent-blue); }
+    .stat-title.emerald { color: var(--accent-emerald); }
+
+    .stat-sub {
+      margin-top: 3px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    /* Sections */
+    .section {
+      padding: 68px 0;
+    }
+
+    .section-alt {
+      background: #F1F5F9;
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .section-header {
+      margin-bottom: 28px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-blue);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: clamp(1.5rem, 3vw, 2.05rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .section-subtitle {
+      margin-top: 6px;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      max-width: 680px;
+    }
+
+    /* Category Filter Tabs */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 26px;
+    }
+
+    .filter-btn {
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: var(--text-secondary);
+      font-size: 0.83rem;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
+    }
+
+    .filter-btn.active {
+      background: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: #FFFFFF;
+      box-shadow: 0 5px 14px rgba(37, 99, 235, 0.22);
+    }
+
+    /* Responsive Projects Grid: 1 col mobile, 2 cols tablet, 3 cols desktop */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 680px) {
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .projects-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-hover);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .project-card.hidden-card {
+      display: none;
+    }
+
+    .project-card.featured-wide {
+      grid-column: 1 / -1;
+      border-color: #BFDBFE;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FAFCFF 100%);
+    }
+
+    .card-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+
+    .badge-emerald {
+      background: var(--accent-emerald-soft);
+      color: var(--accent-emerald);
+      border: 1px solid #A7F3D0;
+    }
+
+    .badge-blue {
+      background: var(--accent-blue-soft);
+      color: var(--accent-blue);
+      border: 1px solid #DBEAFE;
+    }
+
+    .badge-amber {
+      background: var(--accent-amber-soft);
+      color: var(--accent-amber);
+      border: 1px solid #FDE68A;
+    }
+
+    .tech-tag-inline {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .card-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+      line-height: 1.35;
+    }
+
+    .bot-handle {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: var(--accent-blue);
+    }
+
+    .card-text {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* AI Auto-Screener 4 Technical Skill Pillars */
+    .pillars-grid {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 680px) {
+      .pillars-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .pillar-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      background: var(--bg-page);
+      border: 1px solid var(--border-light);
+      border-radius: 13px;
+      padding: 13px 14px;
+    }
+
+    .pillar-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--accent-blue-soft);
+      color: var(--accent-blue);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .pillar-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .pillar-desc {
+      margin-top: 2px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      line-height: 1.48;
+    }
+
+    /* Feature Chips inside Cards */
+    .chip-list {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .mini-chip {
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      padding: 3px 9px;
+      border-radius: 7px;
+    }
+
+    .card-footer-row {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Core Tech Stack & Services Section */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 860px) {
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .skill-card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .skill-icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: var(--accent-blue-soft);
+      color: var(--accent-blue);
+      border: 1px solid #BFDBFE;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .skill-icon-box.emerald {
+      background: var(--accent-emerald-soft);
+      color: var(--accent-emerald);
+      border-color: #A7F3D0;
+    }
+
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .skill-pill {
+      background: var(--bg-page);
+      border: 1px solid var(--border-light);
+      color: var(--text-primary);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 8px;
+    }
+
+    .skill-pill.accent-blue {
+      background: var(--accent-blue-soft);
+      border-color: #BFDBFE;
+      color: var(--accent-blue);
+    }
+
+    .skill-pill.accent-emerald {
+      background: var(--accent-emerald-soft);
+      border-color: #A7F3D0;
+      color: var(--accent-emerald);
+    }
+
+    /* Quick Project Brief & Direct Contact Section */
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (min-width: 880px) {
+      .contact-layout {
+        grid-template-columns: 1.25fr 1fr;
+      }
+    }
+
+    .pill-selector-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+      margin-top: 10px;
+    }
+
+    @media (min-width: 520px) {
+      .pill-selector-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .type-pill-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #CBD5E1;
+      background: var(--bg-page);
+      color: var(--text-secondary);
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .type-pill-btn:hover {
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
+    }
+
+    .type-pill-btn.selected {
+      background: var(--accent-blue-soft);
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.12);
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-top: 16px;
+    }
+
+    .form-textarea {
+      width: 100%;
+      margin-top: 8px;
+      padding: 12px 14px;
+      border: 1px solid #CBD5E1;
+      border-radius: 12px;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      resize: vertical;
+    }
+
+    .form-textarea:focus {
+      outline: none;
+      border-color: var(--accent-blue);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    .builder-actions {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .direct-contact-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .email-highlight {
+      display: inline-block;
+      margin-top: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--accent-blue);
+      word-break: break-all;
+    }
+
+    .contact-btn-row {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Toast Notification */
+    .toast-banner {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 300;
+      background: #0F172A;
+      color: #FFFFFF;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 12px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .toast-banner.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Footer */
+    .footer {
+      background: #FFFFFF;
+      border-top: 1px solid var(--border-light);
+      padding: 28px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      font-weight: 600;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-blue);
+    }
+
+    @media (max-width: 768px) {
+      .nav-links, .nav-wa-desktop {
+        display: none;
+      }
+      .mobile-toggle {
+        display: inline-flex;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Translucent White Header -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#" class="brand">
+        <span class="brand-badge" aria-hidden="true">E</span>
+        <span>Eris</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#projects" data-i18n="nav_projects">Projects</a>
+        <a href="#skills" data-i18n="nav_skills">Skills</a>
+        <a href="#contact" data-i18n="nav_contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Interactive EN | ID Language Toggle Pill -->
+        <div class="lang-toggle" role="group" aria-label="Language Switcher">
+          <button type="button" id="btnLangEn" class="lang-btn active">EN</button>
+          <button type="button" id="btnLangId" class="lang-btn">ID</button>
+        </div>
+
+        <a href="https://wa.me/6282232707537?text=Hi%20Eris%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" class="btn btn-emerald btn-sm nav-wa-desktop">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          <span data-i18n="btn_chat_wa">Chat on WhatsApp</span>
+        </a>
+
+        <button type="button" id="mobileMenuBtn" class="mobile-toggle" aria-label="Toggle Menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Hamburger Drawer -->
+    <div id="mobileDrawer" class="mobile-drawer">
+      <a href="#projects" data-i18n="nav_projects">Projects</a>
+      <a href="#skills" data-i18n="nav_skills">Skills</a>
+      <a href="#contact" data-i18n="nav_contact">Contact</a>
+      <a href="https://wa.me/6282232707537?text=Hi%20Eris%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" style="color: #059669; font-weight: 700;" data-i18n="btn_chat_wa">Chat on WhatsApp</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <div class="container">
+      <div class="hero-content animate-in">
+        <div class="status-pill">
+          <span class="live-dot"></span>
+          <span data-i18n="hero_status">Available for Freelance &amp; Custom Projects</span>
+        </div>
+
+        <h1 class="hero-title">
+          <span data-i18n="hero_hi">Hi, I'm</span> <span class="name-accent">Eris</span> &mdash;
+          <span class="role-line">
+            <span id="typedRoleText">Android App Developer</span><span class="typing-cursor"></span>
+          </span>
+        </h1>
+
+        <p class="hero-bio" data-i18n="hero_bio">
+          I build and publish Android applications on Google Play Store, create AI chatbots and responsive custom websites, and engineer 24/7 automated Telegram bots hosted on Linux VPS servers.
+        </p>
+
+        <!-- Action Button Row (Properly Closed Container) -->
+        <div class="hero-actions">
+          <a href="https://wa.me/6282232707537?text=Hi%20Eris%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" class="btn btn-emerald">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            <span data-i18n="btn_chat_wa">Chat on WhatsApp</span>
+          </a>
+
+          <a href="mailto:relienzp@gmail.com" class="btn btn-outline">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <span>relienzp@gmail.com</span>
+          </a>
+
+          <a href="#projects" class="btn btn-primary">
+            <span data-i18n="btn_explore">Explore Projects</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Separate Full-Width 4-Card Metrics Grid (2x2 on Mobile, 4x1 on Desktop) -->
+      <div class="stats-grid animate-in delay-1">
+        <div class="stat-card">
+          <div class="stat-title emerald" data-i18n="m1_val">Play Store</div>
+          <div class="stat-sub" data-i18n="m1_lbl">Published Android Apps</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-title blue" data-i18n="m2_val">4+ Bots</div>
+          <div class="stat-sub" data-i18n="m2_lbl">Active 24/7 on Telegram</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-title blue" data-i18n="m3_val">24/7 VPS</div>
+          <div class="stat-sub" data-i18n="m3_lbl">Linux &amp; PM2 Hosted</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-title" data-i18n="m4_val">Full Stack</div>
+          <div class="stat-sub" data-i18n="m4_lbl">Flutter, AI &amp; Python</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section (#projects) -->
+  <section id="projects" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow" data-i18n="proj_eyebrow">Portfolio Showcase</span>
+        <h2 class="section-title" data-i18n="proj_title">Featured Projects &amp; Live Bots</h2>
+        <p class="section-subtitle" data-i18n="proj_subtitle">
+          Published Android apps on Google Play Store, 24/7 live Telegram automation bots, and custom AI &amp; web solutions.
+        </p>
+      </div>
+
+      <!-- Interactive Category Filter Tabs -->
+      <div class="filter-bar" role="tablist" aria-label="Project Categories">
+        <button type="button" class="filter-btn active" data-filter="all" data-i18n="flt_all">All Projects (9)</button>
+        <button type="button" class="filter-btn" data-filter="android" data-i18n="flt_android">Android Apps (3)</button>
+        <button type="button" class="filter-btn" data-filter="bots" data-i18n="flt_bots">Telegram Bots (4)</button>
+        <button type="button" class="filter-btn" data-filter="ai-web" data-i18n="flt_aiweb">AI &amp; Web (2)</button>
+      </div>
+
+      <div class="projects-grid">
+
+        <!-- 1. [Android] AI Auto-Screener (Google Play Store Live) -->
+        <article class="card project-card featured-wide" data-category="android">
+          <div>
+            <div class="card-meta-row">
+              <span class="badge badge-emerald">
+                <span class="live-dot"></span>
+                <span data-i18n="badge_play">Google Play Store Live</span>
+              </span>
+              <span class="tech-tag-inline">Flutter &bull; Firebase &bull; AI Market Assistant</span>
+            </div>
+
+            <h3 class="card-title" style="font-size: 1.38rem;">AI Auto-Screener</h3>
+
+            <p class="card-text" data-i18n="p1_overview">
+              An intelligent market screening Android application combining automated stock screening logic, whale radar alerts, and an AI market assistant backed by scalable cloud infrastructure.
+            </p>
+
+            <!-- 4 Concise Technical Skill Bullet Highlights -->
+            <div class="pillars-grid">
+              <div class="pillar-box">
+                <div class="pillar-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                </div>
+                <div>
+                  <div class="pillar-title" data-i18n="p1_b1_t">AI Screening Engine</div>
+                  <div class="pillar-desc" data-i18n="p1_b1_d">Automated stock screening, whale radar alerts, and AI-powered market analysis.</div>
+                </div>
+              </div>
+
+              <div class="pillar-box">
+                <div class="pillar-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+                </div>
+                <div>
+                  <div class="pillar-title" data-i18n="p1_b2_t">Firebase Cloud Backend</div>
+                  <div class="pillar-desc" data-i18n="p1_b2_d">Real-time data synchronization, authentication, and scalable cloud services.</div>
+                </div>
+              </div>
+
+              <div class="pillar-box">
+                <div class="pillar-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                </div>
+                <div>
+                  <div class="pillar-title" data-i18n="p1_b3_t">Flutter Mobile Architecture</div>
+                  <div class="pillar-desc" data-i18n="p1_b3_d">Responsive, low-latency mobile interface engineered for fast daily market monitoring.</div>
+                </div>
+              </div>
+
+              <div class="pillar-box">
+                <div class="pillar-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                </div>
+                <div>
+                  <div class="pillar-title" data-i18n="p1_b4_t">Play Store Production</div>
+                  <div class="pillar-desc" data-i18n="p1_b4_d">Complete release packaging, store compliance, and live production deployment.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-footer-row">
+            <span class="tech-tag-inline">com.sondeloot.autoscreener</span>
+            <a href="https://play.google.com/store/apps/details?id=com.sondeloot.autoscreener" target="_blank" rel="noopener noreferrer" class="btn btn-emerald">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 01-.61-.92V2.734a1 1 0 01.609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 010 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/></svg>
+              <span data-i18n="btn_open_play">View on Google Play</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- 2. [Android] Jagawa – Offline Mesh Emergency & Survival App -->
+        <article class="card project-card" data-category="android">
+          <div>
+            <div class="card-meta-row">
+              <span class="badge badge-blue" data-i18n="badge_android">Android App</span>
+              <span class="tech-tag-inline">Flutter &bull; Offline Mesh</span>
+            </div>
+            <h3 class="card-title" data-i18n="p2_title">Jagawa – Offline Mesh Emergency &amp; Survival App</h3>
+            <p class="card-text" data-i18n="p2_desc">
+              Flutter offline disaster communication app operating without internet or cellular signal via Bluetooth &amp; Wi-Fi Direct mesh radar, P2P group chat &amp; two-way voice calls, compass, Morse code flashlight, survival checklists, and local earthquake/weather alerts.
+            </p>
+            <div class="chip-list">
+              <span class="mini-chip">Bluetooth &amp; Wi-Fi Direct</span>
+              <span class="mini-chip">P2P Voice &amp; Chat</span>
+              <span class="mini-chip">Compass &amp; Morse SOS</span>
+              <span class="mini-chip">Quake &amp; Weather Alerts</span>
+            </div>
+          </div>
+          <div class="card-footer-row">
+            <span class="tech-tag-inline" data-i18n="p2_foot">Zero-Signal Mesh Radar</span>
+            <span class="tech-tag-inline" style="color: #2563EB; font-weight: 700;">Flutter / Dart</span>
+          </div>
+        </article>
+
+        <!-- 3. [Android] Personal Finance & Expense Tracker -->
+        <article class="card project-card" data-category="android">
+          <div>
+            <div class="card-meta-row">
+              <span class="badge badge-blue" data-i18n="badge_android">Android App</span>
+              <span class="tech-tag-inline">Android Studio / Flutter</span>
+            </div>
+            <h3 class="card-title" data-i18n="p3_title">Personal Finance &amp; Expense Tracker</h3>
+            <p class="card-text" data-i18n="p3_desc">
+              Native-feel Android finance manager with multi-wallet tracking, debt &amp; receivables management, animated donut chart analytics, scheduled recurring bill reminders, and PDF report export.
+            </p>
+            <div class="chip-list">
+              <span class="mini-chip">Multi-Wallet Tracking</span>
+              <span class="mini-chip">Debt &amp; Receivables</span>
+              <span class="mini-chip">Donut Chart Analytics</span>
+              <span class="mini-chip">PDF Report Export</span>
+            </div>
+          </div>
+          <div class="card-footer-row">
+            <span class="tech-tag-inline" data-i18n="p3_foot">Offline-First Local Storage</span>
+            <span class="tech-tag-inline" style="color: #2563EB; font-weight: 700;">Android APK / AAB</span>
+          </div>
+        </article>
+
+        <!-- 4. [Telegram Bot] @Noblesignal_bot -->
+        <article class="card project-card" data-category="bots">
+          <div>
+            <div class="card-meta-row">
+              <span class="badge badge-emerald">
+                <span class="live-dot"></span>
+                <span data-i18n="badge_live">Live 24/7</span>
+              </span>
+              <span class="tech-tag-inline">Python &bull; Chart Engine</span>
+            </div>
+            <h3 class="card-title"><span class="bot-handle">@Noblesignal_bot</span></h3>
+            <p class="card-text" data-i18n="p4_desc">
+              24/7 automated trading analysis &amp; signal assistant for Forex, Crypto, and Commodities with multi-timeframe analysis, risk/lot calculation, automated chart rendering, and news filters.
+            </p>
+          </div>
+          <div class="card-footer-row">
+            <span class="tech-tag-inline">Forex &bull; Crypto &bull; Commodities</span>
+            <a href="https://t.me/Noblesignal_bot" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+              <span data-i18n="btn_open_bot">Open on Telegram</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- 5. [Telegram Bot] @Bobaaxbot -->
+        <article class="card project-card" data-category="bots">
+          <div>
+            <div class="card-meta-row">
+              <span class="badge badge-emerald">
+                <span class="live-dot"></span>
+                <span data-i18n="badge_live">Live 24/7</span>
+              </span>
+              <span class="tech-tag-inline">Python &bull; API Fulfillment</span>
+            </div>
+            <h3 class="card-title"><span class="bot-handle">@Bobaaxbot</span></h3>
+            <p class="card-text" data-i18n="p5_desc">
+              Automated multi-country Telegram account (Noktel) provisioning and delivery bot with instant order processing and automated user workflow.
+            </p>
+          </div>
+          <div class="card-footer-row">
+            <span class="tech-tag-inline">Multi-Country Noktel</span>
+            <a href="https://t.me/Bobaaxbot" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+              <span data-i18n="btn_open_bot">Open on Telegram</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- 6. [Telegram Bot] @Forward24jam_Bot -->
+        <article class="card project-card" data-category="bots">
+          <div>
+            <div class="card-meta-row">
+              <span class="badge badge-emerald">
+                <span class="live-dot"></span>
+                <span data-i18n="badge_live">Live 24/7</span>
+              </span>
+              <span class="tech-tag-inline">Linux VPS &bull; PM2</span>
+            </div>
+            <h3 class="card-title"><span class="bot-handle">@Forward24jam_Bot</span></h3>
+            <p class="card-text" data-i18n="p6_desc">
+              24/7 automated message forwarding and scheduled broadcast engine running continuously on Linux VPS via PM2.
+            </p>
+          </div>
+          <div class="card-footer-row">
+            <span class="tech-tag-inline">24/7 Broadcast Engine</span>
+            <a href="https://t.me/Forward24jam_Bot" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+              <span data-i18n="btn_open_bot">Open on Telegram</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- 7. [Telegram Bot] @fmfbsosmedbot -->
+        <article class="card project-card" data-category="bots">
+          <div>
+            <div class="card-meta-row">
+              <span class="badge badge-emerald">
+                <span class="live-dot"></span>
+                <span data-i18n="badge_live">Live 24/7</span>
+              </span>
+              <span class="tech-tag-inline">Python &bull; SMM API</span>
+            </div>
+            <h3 class="card-title"><span class="bot-handle">@fmfbsosmedbot</span></h3>
+            <p class="card-text" data-i18n="p7_desc">
+              Automated social media marketing and order fulfillment bot with API integration, balance tracking, and real-time status updates.
+            </p>
+          </div>
+          <div class="card-footer-row">
+            <span class="tech-tag-inline">Automated Order API</span>
+            <a href="https://t.me/fmfbsosmedbot" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+              <span data-i18n="btn_open_bot">Open on Telegram</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- 8. [AI & Web] Custom AI Chatbots & Telegram Booking Bots -->
+        <article class="card project-card" data-category="ai-web">
+          <div>
+            <div class="card-meta-row">
+              <span class="badge badge-amber" data-i18n="badge_ai">AI &amp; Booking</span>
+              <span class="tech-tag-inline">LLM &bull; Booking Flows</span>
+            </div>
+            <h3 class="card-title" data-i18n="p8_title">Custom AI Chatbots &amp; Telegram Booking Bots</h3>
+            <p class="card-text" data-i18n="p8_desc">
+              End-to-end automated appointment scheduling, customer support assistants, and LLM-powered conversational workflows integrated with databases and notifications.
+            </p>
+          </div>
+          <div class="card-footer-row">
+            <span class="tech-tag-inline" data-i18n="p8_foot">Automated Scheduling &amp; AI</span>
+            <a href="https://wa.me/6282232707537?text=Hi%20Eris%2C%20I%20would%20like%20to%20request%20a%20custom%20AI%20or%20Telegram%20booking%20bot." target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" data-i18n="btn_inquire">Request Bot</a>
+          </div>
+        </article>
+
+        <!-- 9. [AI & Web] Interactive Custom Websites & Web Tools -->
+        <article class="card project-card" data-category="ai-web">
+          <div>
+            <div class="card-meta-row">
+              <span class="badge badge-blue" data-i18n="badge_web">Web &amp; Dashboards</span>
+              <span class="tech-tag-inline">HTML &bull; CSS &bull; JavaScript</span>
+            </div>
+            <h3 class="card-title" data-i18n="p9_title">Interactive Custom Websites &amp; Web Tools</h3>
+            <p class="card-text" data-i18n="p9_desc">
+              Fast, responsive landing pages, web dashboards, and interactive digital tools tailored for businesses and creators.
+            </p>
+          </div>
+          <div class="card-footer-row">
+            <span class="tech-tag-inline" data-i18n="p9_foot">Responsive Web Tools</span>
+            <a href="https://wa.me/6282232707537?text=Hi%20Eris%2C%20I%20would%20like%20to%20request%20a%20custom%20website." target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" data-i18n="btn_inquire_web">Request Website</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Tech Stack & Services Section (#skills) -->
+  <section id="skills" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow" data-i18n="skills_eyebrow">Technical Stack</span>
+        <h2 class="section-title" data-i18n="skills_title">Core Tech Stack &amp; Services</h2>
+        <p class="section-subtitle" data-i18n="skills_subtitle">
+          End-to-end development capabilities across Android mobile apps, 24/7 Telegram &amp; VPS automation, and AI-integrated web platforms.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <!-- Card 1: Mobile Engineering -->
+        <div class="card">
+          <div class="skill-card-header">
+            <div class="skill-icon-box" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            </div>
+            <h3 class="card-title" data-i18n="sk1_title">Mobile Engineering</h3>
+          </div>
+          <div class="tag-cloud">
+            <span class="skill-pill">Flutter</span>
+            <span class="skill-pill">Dart</span>
+            <span class="skill-pill">Android Studio</span>
+            <span class="skill-pill accent-blue">Firebase</span>
+            <span class="skill-pill accent-emerald">Google Play Console</span>
+          </div>
+        </div>
+
+        <!-- Card 2: Telegram & VPS Automation -->
+        <div class="card">
+          <div class="skill-card-header">
+            <div class="skill-icon-box emerald" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+            </div>
+            <h3 class="card-title" data-i18n="sk2_title">Telegram &amp; VPS Automation</h3>
+          </div>
+          <div class="tag-cloud">
+            <span class="skill-pill">Python</span>
+            <span class="skill-pill accent-blue">Telegram Bot API</span>
+            <span class="skill-pill">Linux VPS</span>
+            <span class="skill-pill accent-emerald">PM2</span>
+            <span class="skill-pill">Automated Pipelines</span>
+          </div>
+        </div>
+
+        <!-- Card 3: AI & Web Development -->
+        <div class="card">
+          <div class="skill-card-header">
+            <div class="skill-icon-box" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <h3 class="card-title" data-i18n="sk3_title">AI &amp; Web Development</h3>
+          </div>
+          <div class="tag-cloud">
+            <span class="skill-pill accent-blue">LLM Chatbots</span>
+            <span class="skill-pill">HTML/CSS/JavaScript</span>
+            <span class="skill-pill">REST APIs</span>
+            <span class="skill-pill accent-emerald">Responsive UI</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Project Brief & Direct Contact Section (#contact) -->
+  <section id="contact" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow" data-i18n="contact_eyebrow">Start a Project</span>
+        <h2 class="section-title" data-i18n="contact_title">Quick Project Brief &amp; Direct Contact</h2>
+        <p class="section-subtitle" data-i18n="contact_subtitle">
+          Select a project type, add your requirements, and send it straight to my WhatsApp or Email in one click.
+        </p>
+      </div>
+
+      <div class="contact-layout">
+        <!-- Left Column: Interactive Brief Builder -->
+        <div class="card">
+          <span class="eyebrow" data-i18n="brief_eyebrow">Project Brief Builder</span>
+          <h3 class="card-title" style="font-size: 1.25rem;" data-i18n="brief_title">Describe Your Project</h3>
+          <p class="card-text" data-i18n="brief_subtitle">
+            Pick one or more categories below and send a pre-filled message directly.
+          </p>
+
+          <label class="form-label" data-i18n="brief_step1">1. Project Type</label>
+          <div class="pill-selector-grid">
+            <button type="button" class="type-pill-btn selected" data-i18n="pt_android">Android App</button>
+            <button type="button" class="type-pill-btn" data-i18n="pt_bot">Telegram Bot</button>
+            <button type="button" class="type-pill-btn" data-i18n="pt_ai">AI Chatbot / Website</button>
+            <button type="button" class="type-pill-btn" data-i18n="pt_vps">Custom Automation</button>
+          </div>
+
+          <label for="briefNotes" class="form-label" data-i18n="brief_step2">2. Project Details</label>
+          <textarea id="briefNotes" class="form-textarea" rows="4" placeholder="Tell me about your Android app, Telegram booking bot, or website idea..."></textarea>
+
+          <div class="builder-actions">
+            <button type="button" id="sendBriefWaBtn" class="btn btn-emerald">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              <span data-i18n="btn_brief_wa">Send via WhatsApp</span>
+            </button>
+
+            <button type="button" id="sendBriefEmailBtn" class="btn btn-outline">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <span data-i18n="btn_brief_email">Send via Email</span>
+            </button>
+
+            <button type="button" id="copyBriefBtn" class="btn btn-outline">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span data-i18n="btn_brief_copy">Copy Brief</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: Direct Contact Cards -->
+        <div class="direct-contact-stack">
+          <div class="card">
+            <span class="badge badge-emerald" style="margin-bottom: 10px;">
+              <span class="live-dot"></span>
+              <span data-i18n="wa_fast_badge">Fast Response</span>
+            </span>
+            <h3 class="card-title" data-i18n="wa_card_title">Direct WhatsApp Chat</h3>
+            <p class="card-text" data-i18n="wa_card_desc">
+              Tap the button below to message me directly on WhatsApp for freelance projects or custom builds.
+            </p>
+            <div class="contact-btn-row">
+              <a href="https://wa.me/6282232707537?text=Hi%20Eris%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" class="btn btn-emerald">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                <span data-i18n="btn_chat_wa">Chat on WhatsApp</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="card">
+            <span class="badge badge-blue" style="margin-bottom: 10px;">Email</span>
+            <h3 class="card-title" data-i18n="email_card_title">Direct Email</h3>
+            <a href="mailto:relienzp@gmail.com" class="email-highlight">relienzp@gmail.com</a>
+            <p class="card-text" data-i18n="email_card_desc">
+              Prefer sending project specs via email? Open your mail client or copy my email address below.
+            </p>
+            <div class="contact-btn-row">
+              <a href="mailto:relienzp@gmail.com" class="btn btn-primary btn-sm">
+                <span data-i18n="btn_send_email">Send Email</span>
+              </a>
+              <button type="button" id="copyEmailBtn" class="btn btn-outline btn-sm">
+                <span data-i18n="btn_copy_email">Copy Email</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Eris</strong> &mdash; <span data-i18n="footer_sub">Android App, AI &amp; Telegram Automation Developer</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://wa.me/6282232707537?text=Hi%20Eris%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" class="btn btn-emerald btn-sm">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          <span data-i18n="btn_chat_wa">Chat on WhatsApp</span>
+        </a>
+        <a href="mailto:relienzp@gmail.com">relienzp@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Visual Confirmation Toast -->
+  <div id="toastBanner" class="toast-banner" role="status" aria-live="polite">Copied!</div>
+
+  <script>
+    (function () {
+      var currentLang = "en";
+
+      var i18n = {
+        en: {
+          nav_projects: "Projects",
+          nav_skills: "Skills",
+          nav_contact: "Contact",
+
+          hero_status: "Available for Freelance & Custom Projects",
+          hero_hi: "Hi, I'm",
+          hero_bio: "I build and publish Android applications on Google Play Store, create AI chatbots and responsive custom websites, and engineer 24/7 automated Telegram bots hosted on Linux VPS servers.",
+          btn_chat_wa: "Chat on WhatsApp",
+          btn_explore: "Explore Projects",
+
+          m1_val: "Play Store",
+          m1_lbl: "Published Android Apps",
+          m2_val: "4+ Bots",
+          m2_lbl: "Active 24/7 on Telegram",
+          m3_val: "24/7 VPS",
+          m3_lbl: "Linux & PM2 Hosted",
+          m4_val: "Full Stack",
+          m4_lbl: "Flutter, AI & Python",
+
+          proj_eyebrow: "Portfolio Showcase",
+          proj_title: "Featured Projects & Live Bots",
+          proj_subtitle: "Published Android apps on Google Play Store, 24/7 live Telegram automation bots, and custom AI & web solutions.",
+
+          flt_all: "All Projects (9)",
+          flt_android: "Android Apps (3)",
+          flt_bots: "Telegram Bots (4)",
+          flt_aiweb: "AI & Web (2)",
+
+          badge_play: "Google Play Store Live",
+          badge_android: "Android App",
+          badge_live: "Live 24/7",
+          badge_ai: "AI & Booking",
+          badge_web: "Web & Dashboards",
+
+          p1_overview: "An intelligent market screening Android application combining automated stock screening logic, whale radar alerts, and an AI market assistant backed by scalable cloud infrastructure.",
+          p1_b1_t: "AI Screening Engine",
+          p1_b1_d: "Automated stock screening, whale radar alerts, and AI-powered market analysis.",
+          p1_b2_t: "Firebase Cloud Backend",
+          p1_b2_d: "Real-time data synchronization, authentication, and scalable cloud services.",
+          p1_b3_t: "Flutter Mobile Architecture",
+          p1_b3_d: "Responsive, low-latency mobile interface engineered for fast daily market monitoring.",
+          p1_b4_t: "Play Store Production",
+          p1_b4_d: "Complete release packaging, store compliance, and live production deployment.",
+          btn_open_play: "View on Google Play",
+
+          p2_title: "Jagawa – Offline Mesh Emergency & Survival App",
+          p2_desc: "Flutter offline disaster communication app operating without internet or cellular signal via Bluetooth & Wi-Fi Direct mesh radar, P2P group chat & two-way voice calls, compass, Morse code flashlight, survival checklists, and local earthquake/weather alerts.",
+          p2_foot: "Zero-Signal Mesh Radar",
+
+          p3_title: "Personal Finance & Expense Tracker",
+          p3_desc: "Native-feel Android finance manager with multi-wallet tracking, debt & receivables management, animated donut chart analytics, scheduled recurring bill reminders, and PDF report export.",
+          p3_foot: "Offline-First Local Storage",
+
+          p4_desc: "24/7 automated trading analysis & signal assistant for Forex, Crypto, and Commodities with multi-timeframe analysis, risk/lot calculation, automated chart rendering, and news filters.",
+          p5_desc: "Automated multi-country Telegram account (Noktel) provisioning and delivery bot with instant order processing and automated user workflow.",
+          p6_desc: "24/7 automated message forwarding and scheduled broadcast engine running continuously on Linux VPS via PM2.",
+          p7_desc: "Automated social media marketing and order fulfillment bot with API integration, balance tracking, and real-time status updates.",
+          btn_open_bot: "Open on Telegram",
+
+          p8_title: "Custom AI Chatbots & Telegram Booking Bots",
+          p8_desc: "End-to-end automated appointment scheduling, customer support assistants, and LLM-powered conversational workflows integrated with databases and notifications.",
+          p8_foot: "Automated Scheduling & AI",
+          btn_inquire: "Request Bot",
+
+          p9_title: "Interactive Custom Websites & Web Tools",
+          p9_desc: "Fast, responsive landing pages, web dashboards, and interactive digital tools tailored for businesses and creators.",
+          p9_foot: "Responsive Web Tools",
+          btn_inquire_web: "Request Website",
+
+          skills_eyebrow: "Technical Stack",
+          skills_title: "Core Tech Stack & Services",
+          skills_subtitle: "End-to-end development capabilities across Android mobile apps, 24/7 Telegram & VPS automation, and AI-integrated web platforms.",
+          sk1_title: "Mobile Engineering",
+          sk2_title: "Telegram & VPS Automation",
+          sk3_title: "AI & Web Development",
+
+          contact_eyebrow: "Start a Project",
+          contact_title: "Quick Project Brief & Direct Contact",
+          contact_subtitle: "Select a project type, add your requirements, and send it straight to my WhatsApp or Email in one click.",
+          brief_eyebrow: "Project Brief Builder",
+          brief_title: "Describe Your Project",
+          brief_subtitle: "Pick one or more categories below and send a pre-filled message directly.",
+          brief_step1: "1. Project Type",
+          pt_android: "Android App",
+          pt_bot: "Telegram Bot",
+          pt_ai: "AI Chatbot / Website",
+          pt_vps: "Custom Automation",
+          brief_step2: "2. Project Details",
+          brief_placeholder: "Tell me about your Android app, Telegram booking bot, or website idea...",
+          btn_brief_wa: "Send via WhatsApp",
+          btn_brief_email: "Send via Email",
+          btn_brief_copy: "Copy Brief",
+
+          wa_fast_badge: "Fast Response",
+          wa_card_title: "Direct WhatsApp Chat",
+          wa_card_desc: "Tap the button below to message me directly on WhatsApp for freelance projects or custom builds.",
+          email_card_title: "Direct Email",
+          email_card_desc: "Prefer sending project specs via email? Open your mail client or copy my email address below.",
+          btn_send_email: "Send Email",
+          btn_copy_email: "Copy Email",
+
+          footer_sub: "Android App, AI & Telegram Automation Developer",
+          toast_copied: "Copied!",
+          toast_brief_copied: "Copied!"
+        },
+        id: {
+          nav_projects: "Proyek",
+          nav_skills: "Keahlian",
+          nav_contact: "Kontak",
+
+          hero_status: "Tersedia untuk Freelance & Proyek Custom",
+          hero_hi: "Halo, saya",
+          hero_bio: "Saya membangun dan merilis aplikasi Android di Google Play Store, membuat chatbot AI serta website custom yang responsif, dan merancang bot otomatisasi Telegram 24/7 di server Linux VPS.",
+          btn_chat_wa: "Chat di WhatsApp",
+          btn_explore: "Lihat Proyek",
+
+          m1_val: "Play Store",
+          m1_lbl: "Aplikasi Android Rilis",
+          m2_val: "4+ Bot",
+          m2_lbl: "Aktif 24/7 di Telegram",
+          m3_val: "VPS 24/7",
+          m3_lbl: "Server Linux & PM2",
+          m4_val: "Full Stack",
+          m4_lbl: "Flutter, AI & Python",
+
+          proj_eyebrow: "Karya Pilihan",
+          proj_title: "Proyek Unggulan & Bot Aktif",
+          proj_subtitle: "Aplikasi Android yang terbit di Google Play Store, bot otomatisasi Telegram aktif 24/7, serta solusi AI & web custom.",
+
+          flt_all: "Semua Proyek (9)",
+          flt_android: "Aplikasi Android (3)",
+          flt_bots: "Bot Telegram (4)",
+          flt_aiweb: "AI & Web (2)",
+
+          badge_play: "Aktif di Google Play Store",
+          badge_android: "Aplikasi Android",
+          badge_live: "Aktif 24/7",
+          badge_ai: "AI & Booking",
+          badge_web: "Web & Dashboard",
+
+          p1_overview: "Aplikasi Android penyaring pasar cerdas yang memadukan logika pemindaian saham otomatis, peringatan whale radar, dan asisten pasar AI yang didukung infrastruktur cloud.",
+          p1_b1_t: "Mesin AI Screening",
+          p1_b1_d: "Pemindaian saham otomatis, peringatan whale radar, dan analisis pasar berbasis AI.",
+          p1_b2_t: "Backend Cloud Firebase",
+          p1_b2_d: "Sinkronisasi data real-time, autentikasi pengguna, dan layanan cloud skalabel.",
+          p1_b3_t: "Arsitektur Mobile Flutter",
+          p1_b3_d: "Antarmuka mobile responsif berlatensi rendah untuk pemantauan pasar harian yang cepat.",
+          p1_b4_t: "Produksi Play Store",
+          p1_b4_d: "Pengemasan rilis lengkap, kepatuhan kebijakan toko, dan publikasi aktif di Play Store.",
+          btn_open_play: "Lihat di Google Play",
+
+          p2_title: "Jagawa – Aplikasi Darurat & Survival Offline Mesh",
+          p2_desc: "Aplikasi komunikasi bencana offline berbasis Flutter yang bekerja tanpa internet atau sinyal seluler melalui radar mesh Bluetooth & Wi-Fi Direct, chat grup P2P & panggilan suara dua arah, kompas, senter kode Morse, daftar periksa survival, serta peringatan gempa & cuaca lokal.",
+          p2_foot: "Radar Mesh Tanpa Sinyal",
+
+          p3_title: "Aplikasi Pencatat Keuangan & Pengeluaran",
+          p3_desc: "Aplikasi pengelola keuangan Android dengan tampilan native, dilengkapi pelacakan multi-dompet, manajemen utang & piutang, grafik analitik donat animasi, pengingat tagihan rutin terjadwal, dan ekspor laporan PDF.",
+          p3_foot: "Penyimpanan Lokal Offline-First",
+
+          p4_desc: "Asisten analisis trading & sinyal otomatis 24/7 untuk Forex, Kripto, dan Komoditas dengan analisis multi-timeframe, kalkulasi risiko/lot, rendering grafik otomatis, dan filter berita.",
+          p5_desc: "Bot penyedia dan pengiriman akun Telegram (Noktel) multi-negara otomatis dengan pemrosesan pesanan instan dan alur pengguna otomatis.",
+          p6_desc: "Mesin penerus pesan otomatis dan siaran terjadwal 24/7 yang berjalan nonstop di server Linux VPS menggunakan PM2.",
+          p7_desc: "Bot pemasaran media sosial dan pemrosesan pesanan otomatis dengan integrasi API, pelacakan saldo, dan pembaruan status real-time.",
+          btn_open_bot: "Buka di Telegram",
+
+          p8_title: "Chatbot AI Custom & Bot Booking Telegram",
+          p8_desc: "Sistem penjadwalan janji temu otomatis menyeluruh, asisten layanan pelanggan, dan alur percakapan berbasis LLM yang terintegrasi dengan database serta notifikasi.",
+          p8_foot: "Penjadwalan Otomatis & AI",
+          btn_inquire: "Pesan Bot",
+
+          p9_title: "Website Custom Interaktif & Web Tools",
+          p9_desc: "Landing page cepat dan responsif, dashboard web, serta perangkat digital interaktif yang dirancang khusus untuk bisnis dan kreator.",
+          p9_foot: "Web Tools Responsif",
+          btn_inquire_web: "Pesan Website",
+
+          skills_eyebrow: "Teknologi Utama",
+          skills_title: "Core Tech Stack & Layanan",
+          skills_subtitle: "Kapabilitas pengembangan menyeluruh untuk aplikasi mobile Android, otomatisasi Telegram & VPS 24/7, serta platform web berbasis AI.",
+          sk1_title: "Pengembangan Mobile",
+          sk2_title: "Otomatisasi Telegram & VPS",
+          sk3_title: "Pengembangan AI & Web",
+
+          contact_eyebrow: "Mulai Proyek",
+          contact_title: "Ringkasan Proyek Cepat & Kontak Langsung",
+          contact_subtitle: "Pilih jenis proyek, tulis kebutuhan Anda, dan kirim langsung ke WhatsApp atau Email saya dalam satu klik.",
+          brief_eyebrow: "Pembuat Brief Proyek",
+          brief_title: "Jelaskan Proyek Anda",
+          brief_subtitle: "Pilih satu atau beberapa kategori di bawah ini dan kirim pesan terformat secara langsung.",
+          brief_step1: "1. Jenis Proyek",
+          pt_android: "Aplikasi Android",
+          pt_bot: "Bot Telegram",
+          pt_ai: "Chatbot AI / Website",
+          pt_vps: "Otomatisasi Custom",
+          brief_step2: "2. Detail Proyek",
+          brief_placeholder: "Ceritakan ide aplikasi Android, bot booking Telegram, atau website Anda...",
+          btn_brief_wa: "Kirim via WhatsApp",
+          btn_brief_email: "Kirim via Email",
+          btn_brief_copy: "Salin Brief",
+
+          wa_fast_badge: "Respon Cepat",
+          wa_card_title: "Chat WhatsApp Langsung",
+          wa_card_desc: "Ketuk tombol di bawah untuk menghubungi saya langsung di WhatsApp terkait proyek freelance atau pembuatan custom.",
+          email_card_title: "Email Langsung",
+          email_card_desc: "Lebih suka mengirim spesifikasi proyek lewat email? Buka aplikasi email atau salin alamat email saya di bawah.",
+          btn_send_email: "Kirim Email",
+          btn_copy_email: "Salin Email",
+
+          footer_sub: "Developer Aplikasi Android, AI & Otomatisasi Telegram",
+          toast_copied: "Tersalin!",
+          toast_brief_copied: "Tersalin!"
+        }
+      };
+
+      var rolesByLang = {
+        en: [
+          "Android App Developer",
+          "AI Chatbot & Web Builder",
+          "Telegram Bot Engineer"
+        ],
+        id: [
+          "Developer Aplikasi Android",
+          "Pembuat Chatbot AI & Web",
+          "Engineer Bot Telegram"
+        ]
+      };
+
+      var roleIdx = 0;
+      var charIdx = 0;
+      var isDeleting = false;
+      var typedEl = document.getElementById("typedRoleText");
+
+      function tickTyping() {
+        var list = rolesByLang[currentLang];
+        var currentWord = list[roleIdx % list.length];
+
+        if (isDeleting) {
+          charIdx--;
+          typedEl.textContent = currentWord.substring(0, charIdx);
+        } else {
+          charIdx++;
+          typedEl.textContent = currentWord.substring(0, charIdx);
+        }
+
+        var delay = isDeleting ? 38 : 70;
+        if (!isDeleting && charIdx === currentWord.length) {
+          delay = 1850;
+          isDeleting = true;
+        } else if (isDeleting && charIdx === 0) {
+          isDeleting = false;
+          roleIdx = (roleIdx + 1) % list.length;
+          delay = 320;
+        }
+        setTimeout(tickTyping, delay);
+      }
+      setTimeout(tickTyping, 950);
+
+      // Language Switcher
+      function applyLanguage(lang) {
+        currentLang = lang;
+        document.documentElement.lang = lang;
+
+        var btnEn = document.getElementById("btnLangEn");
+        var btnId = document.getElementById("btnLangId");
+        if (lang === "en") {
+          btnEn.classList.add("active");
+          btnId.classList.remove("active");
+        } else {
+          btnId.classList.add("active");
+          btnEn.classList.remove("active");
+        }
+
+        var dict = i18n[lang];
+        var nodes = document.querySelectorAll("[data-i18n]");
+        for (var i = 0; i < nodes.length; i++) {
+          var key = nodes[i].getAttribute("data-i18n");
+          if (dict[key]) {
+            nodes[i].textContent = dict[key];
+          }
+        }
+
+        var notesEl = document.getElementById("briefNotes");
+        if (notesEl) {
+          notesEl.placeholder = dict.brief_placeholder;
+        }
+      }
+
+      document.getElementById("btnLangEn").addEventListener("click", function () {
+        applyLanguage("en");
+      });
+      document.getElementById("btnLangId").addEventListener("click", function () {
+        applyLanguage("id");
+      });
+
+      // Category Filter Logic
+      var filterBtns = document.querySelectorAll(".filter-btn");
+      var projectCards = document.querySelectorAll(".project-card");
+
+      for (var f = 0; f < filterBtns.length; f++) {
+        filterBtns[f].addEventListener("click", function () {
+          for (var j = 0; j < filterBtns.length; j++) {
+            filterBtns[j].classList.remove("active");
+          }
+          this.classList.add("active");
+
+          var selectedCat = this.getAttribute("data-filter");
+          for (var k = 0; k < projectCards.length; k++) {
+            var cardCat = projectCards[k].getAttribute("data-category");
+            if (selectedCat === "all" || cardCat === selectedCat) {
+              projectCards[k].classList.remove("hidden-card");
+            } else {
+              projectCards[k].classList.add("hidden-card");
+            }
+          }
+        });
+      }
+
+      // Mobile Navigation Drawer
+      var mobileBtn = document.getElementById("mobileMenuBtn");
+      var mobileDrawer = document.getElementById("mobileDrawer");
+      mobileBtn.addEventListener("click", function () {
+        mobileDrawer.classList.toggle("open");
+      });
+      var drawerLinks = mobileDrawer.querySelectorAll("a");
+      for (var d = 0; d < drawerLinks.length; d++) {
+        drawerLinks[d].addEventListener("click", function () {
+          mobileDrawer.classList.remove("open");
+        });
+      }
+
+      // Toast Notification Helper
+      var toastTimer = null;
+      function showToast(text) {
+        var toast = document.getElementById("toastBanner");
+        toast.textContent = text;
+        toast.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove("show");
+        }, 2200);
+      }
+
+      // Copy Email with execCommand fallback
+      document.getElementById("copyEmailBtn").addEventListener("click", function () {
+        var emailText = "relienzp@gmail.com";
+        var tempInput = document.createElement("input");
+        tempInput.value = emailText;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try {
+          document.execCommand("copy");
+          showToast(i18n[currentLang].toast_copied);
+        } catch (err) {
+          showToast(emailText);
+        }
+        document.body.removeChild(tempInput);
+      });
+
+      // Project Type Pill Selection
+      var typeBtns = document.querySelectorAll(".type-pill-btn");
+      for (var t = 0; t < typeBtns.length; t++) {
+        typeBtns[t].addEventListener("click", function () {
+          this.classList.toggle("selected");
+        });
+      }
+
+      function buildProjectInquiry() {
+        var selectedEls = document.querySelectorAll(".type-pill-btn.selected");
+        var types = [];
+        for (var i = 0; i < selectedEls.length; i++) {
+          types.push(selectedEls[i].textContent.trim());
+        }
+        var typeSummary = types.length > 0 ? types.join(", ") : "Custom Project";
+        var notes = document.getElementById("briefNotes").value.trim();
+
+        var subject = currentLang === "id"
+          ? "Permintaan Proyek untuk Eris (" + typeSummary + ")"
+          : "Project Inquiry for Eris (" + typeSummary + ")";
+
+        var body = currentLang === "id"
+          ? "Halo Eris,\n\nSaya melihat portofolio Anda dan tertarik berdiskusi mengenai proyek:\n- Jenis Proyek: " + typeSummary + (notes ? "\n- Detail: " + notes : "") + "\n\nTerima kasih!"
+          : "Hi Eris,\n\nI saw your portfolio and would like to discuss a project:\n- Project Type: " + typeSummary + (notes ? "\n- Details: " + notes : "") + "\n\nThanks!";
+
+        return { subject: subject, body: body };
+      }
+
+      // Send via WhatsApp
+      document.getElementById("sendBriefWaBtn").addEventListener("click", function () {
+        var inquiry = buildProjectInquiry();
+        var waUrl = "https://wa.me/6282232707537?text=" + encodeURIComponent(inquiry.body);
+        window.open(waUrl, "_blank", "noopener,noreferrer");
+      });
+
+      // Send via Email
+      document.getElementById("sendBriefEmailBtn").addEventListener("click", function () {
+        var inquiry = buildProjectInquiry();
+        var mailUrl = "mailto:relienzp@gmail.com?subject=" + encodeURIComponent(inquiry.subject) + "&body=" + encodeURIComponent(inquiry.body);
+        window.location.href = mailUrl;
+      });
+
+      // Copy Brief
+      document.getElementById("copyBriefBtn").addEventListener("click", function () {
+        var inquiry = buildProjectInquiry();
+        var tempArea = document.createElement("textarea");
+        tempArea.value = inquiry.body;
+        document.body.appendChild(tempArea);
+        tempArea.select();
+        try {
+          document.execCommand("copy");
+          showToast(i18n[currentLang].toast_brief_copied);
+        } catch (err) {
+          showToast(inquiry.subject);
+        }
+        document.body.removeChild(tempArea);
+      });
+    })();
+  </script>
+</body>
+</html>
