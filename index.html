@@ -971,6 +971,325 @@
       color: var(--accent-blue);
     }
 
+    /* Project Card Action Group */
+    .card-actions-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    /* Dedicated Full-Page Project Detail View */
+    .detail-page-wrap {
+      display: none;
+      min-height: 100vh;
+      background: var(--bg-page);
+    }
+
+    .detail-hero {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+      border-bottom: 1px solid var(--border-light);
+      padding: 40px 0 44px;
+    }
+
+    .detail-title {
+      font-size: clamp(1.65rem, 3.6vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      line-height: 1.2;
+      margin-top: 10px;
+    }
+
+    .detail-subtitle {
+      margin-top: 10px;
+      font-size: 1rem;
+      color: var(--text-secondary);
+      max-width: 760px;
+      line-height: 1.65;
+    }
+
+    .detail-cta-bar {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .detail-body {
+      padding: 42px 0 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .detail-section-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .detail-section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .detail-section-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    /* Screenshot Gallery Grid */
+    .ss-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 640px) {
+      .ss-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 980px) {
+      .ss-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .ss-card {
+      background: var(--bg-page);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .ss-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-hover);
+      box-shadow: var(--shadow-md);
+    }
+
+    .ss-media-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      max-height: 390px;
+      background: #EEF2F6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .ss-media-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      cursor: zoom-in;
+      display: block;
+    }
+
+    .ss-fallback {
+      padding: 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: var(--text-secondary);
+      height: 100%;
+      width: 100%;
+    }
+
+    .ss-path-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent-blue);
+      background: var(--accent-blue-soft);
+      border: 1px solid #BFDBFE;
+      padding: 4px 10px;
+      border-radius: 8px;
+      word-break: break-all;
+    }
+
+    .ss-caption-bar {
+      padding: 12px 14px;
+      background: #FFFFFF;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .ss-caption-text {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .upload-label-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent-blue);
+      background: var(--accent-blue-soft);
+      border: 1px solid #BFDBFE;
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.18s ease;
+    }
+
+    .upload-label-btn:hover {
+      background: #DBEAFE;
+    }
+
+    /* Demo Video Container */
+    .video-box {
+      width: 100%;
+      border-radius: 14px;
+      border: 1px dashed #CBD5E1;
+      background: var(--bg-page);
+      padding: 26px 20px;
+      text-align: center;
+    }
+
+    .video-player-wrap {
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0F172A;
+    }
+
+    .video-player-wrap video,
+    .video-player-wrap iframe {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      display: block;
+      border: 0;
+    }
+
+    /* Detail Two-Column Info Grid */
+    .detail-two-col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+
+    @media (min-width: 820px) {
+      .detail-two-col {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .detail-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .detail-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .check-badge {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--accent-emerald-soft);
+      color: var(--accent-emerald);
+      border: 1px solid #A7F3D0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .skill-detail-item {
+      background: var(--bg-page);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 13px 15px;
+    }
+
+    .skill-detail-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .skill-detail-desc {
+      margin-top: 3px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* Full-Screen Image Lightbox */
+    .lightbox-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 400;
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(6px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox-overlay.open {
+      display: flex;
+    }
+
+    .lightbox-img {
+      max-width: 94vw;
+      max-height: 80vh;
+      border-radius: 14px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+      object-fit: contain;
+      background: #FFFFFF;
+    }
+
+    .lightbox-bar {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: #FFFFFF;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
     @media (max-width: 768px) {
       .nav-links, .nav-wa-desktop {
         display: none;
@@ -982,6 +1301,9 @@
   </style>
 </head>
 <body>
+
+  <!-- Main Portfolio Home View (#portfolioHomeView) -->
+  <div id="portfolioHomeView">
 
   <!-- Sticky Translucent White Header -->
   <header class="navbar">
@@ -1172,10 +1494,16 @@
 
           <div class="card-footer-row">
             <span class="tech-tag-inline">com.sondeloot.autoscreener</span>
-            <a href="https://play.google.com/store/apps/details?id=com.sondeloot.autoscreener" target="_blank" rel="noopener noreferrer" class="btn btn-emerald">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 01-.61-.92V2.734a1 1 0 01.609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 010 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/></svg>
-              <span data-i18n="btn_open_play">View on Google Play</span>
-            </a>
+            <div class="card-actions-group">
+              <a href="?project=ai-autoscreener" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                <span data-i18n="btn_view_details">View Details</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+              <a href="https://play.google.com/store/apps/details?id=com.sondeloot.autoscreener" target="_blank" rel="noopener noreferrer" class="btn btn-emerald">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 01-.61-.92V2.734a1 1 0 01.609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 010 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/></svg>
+                <span data-i18n="btn_open_play">View on Google Play</span>
+              </a>
+            </div>
           </div>
         </article>
 
@@ -1199,7 +1527,12 @@
           </div>
           <div class="card-footer-row">
             <span class="tech-tag-inline" data-i18n="p2_foot">Zero-Signal Mesh Radar</span>
-            <span class="tech-tag-inline" style="color: #2563EB; font-weight: 700;">Flutter / Dart</span>
+            <div class="card-actions-group">
+              <a href="?project=jagawa-mesh" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                <span data-i18n="btn_view_details">View Details</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+            </div>
           </div>
         </article>
 
@@ -1223,7 +1556,12 @@
           </div>
           <div class="card-footer-row">
             <span class="tech-tag-inline" data-i18n="p3_foot">Offline-First Local Storage</span>
-            <span class="tech-tag-inline" style="color: #2563EB; font-weight: 700;">Android APK / AAB</span>
+            <div class="card-actions-group">
+              <a href="?project=personal-finance" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                <span data-i18n="btn_view_details">View Details</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+            </div>
           </div>
         </article>
 
@@ -1244,10 +1582,13 @@
           </div>
           <div class="card-footer-row">
             <span class="tech-tag-inline">Forex &bull; Crypto &bull; Commodities</span>
-            <a href="https://t.me/Noblesignal_bot" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
-              <span data-i18n="btn_open_bot">Open on Telegram</span>
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            </a>
+            <div class="card-actions-group">
+              <a href="?project=noblesignal-bot" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" data-i18n="btn_view_details">View Details</a>
+              <a href="https://t.me/Noblesignal_bot" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                <span data-i18n="btn_open_bot">Open on Telegram</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+            </div>
           </div>
         </article>
 
@@ -1268,10 +1609,13 @@
           </div>
           <div class="card-footer-row">
             <span class="tech-tag-inline">Multi-Country Noktel</span>
-            <a href="https://t.me/Bobaaxbot" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
-              <span data-i18n="btn_open_bot">Open on Telegram</span>
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            </a>
+            <div class="card-actions-group">
+              <a href="?project=bobaaxbot" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" data-i18n="btn_view_details">View Details</a>
+              <a href="https://t.me/Bobaaxbot" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                <span data-i18n="btn_open_bot">Open on Telegram</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+            </div>
           </div>
         </article>
 
@@ -1292,10 +1636,13 @@
           </div>
           <div class="card-footer-row">
             <span class="tech-tag-inline">24/7 Broadcast Engine</span>
-            <a href="https://t.me/Forward24jam_Bot" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
-              <span data-i18n="btn_open_bot">Open on Telegram</span>
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            </a>
+            <div class="card-actions-group">
+              <a href="?project=forward24jam-bot" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" data-i18n="btn_view_details">View Details</a>
+              <a href="https://t.me/Forward24jam_Bot" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                <span data-i18n="btn_open_bot">Open on Telegram</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+            </div>
           </div>
         </article>
 
@@ -1316,10 +1663,13 @@
           </div>
           <div class="card-footer-row">
             <span class="tech-tag-inline">Automated Order API</span>
-            <a href="https://t.me/fmfbsosmedbot" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
-              <span data-i18n="btn_open_bot">Open on Telegram</span>
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            </a>
+            <div class="card-actions-group">
+              <a href="?project=fmfbsosmed-bot" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" data-i18n="btn_view_details">View Details</a>
+              <a href="https://t.me/fmfbsosmedbot" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                <span data-i18n="btn_open_bot">Open on Telegram</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+            </div>
           </div>
         </article>
 
@@ -1337,7 +1687,10 @@
           </div>
           <div class="card-footer-row">
             <span class="tech-tag-inline" data-i18n="p8_foot">Automated Scheduling &amp; AI</span>
-            <a href="https://wa.me/6282232707537?text=Hi%20Eris%2C%20I%20would%20like%20to%20request%20a%20custom%20AI%20or%20Telegram%20booking%20bot." target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" data-i18n="btn_inquire">Request Bot</a>
+            <div class="card-actions-group">
+              <a href="?project=ai-booking-bots" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" data-i18n="btn_view_details">View Details</a>
+              <a href="https://wa.me/6282232707537?text=Hi%20Eris%2C%20I%20would%20like%20to%20request%20a%20custom%20AI%20or%20Telegram%20booking%20bot." target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" data-i18n="btn_inquire">Request Bot</a>
+            </div>
           </div>
         </article>
 
@@ -1355,7 +1708,10 @@
           </div>
           <div class="card-footer-row">
             <span class="tech-tag-inline" data-i18n="p9_foot">Responsive Web Tools</span>
-            <a href="https://wa.me/6282232707537?text=Hi%20Eris%2C%20I%20would%20like%20to%20request%20a%20custom%20website." target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" data-i18n="btn_inquire_web">Request Website</a>
+            <div class="card-actions-group">
+              <a href="?project=custom-websites" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" data-i18n="btn_view_details">View Details</a>
+              <a href="https://wa.me/6282232707537?text=Hi%20Eris%2C%20I%20would%20like%20to%20request%20a%20custom%20website." target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" data-i18n="btn_inquire_web">Request Website</a>
+            </div>
           </div>
         </article>
 
@@ -1533,12 +1889,128 @@
     </div>
   </footer>
 
+  </div><!-- End #portfolioHomeView -->
+
+  <!-- Dedicated Full-Page Project Detail View (#projectDetailView) -->
+  <div id="projectDetailView" class="detail-page-wrap">
+    <header class="navbar">
+      <div class="container navbar-inner">
+        <a href="index.html" id="backToPortfolioBtn" class="btn btn-outline btn-sm">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          <span data-i18n="detail_back">Back to Portfolio</span>
+        </a>
+
+        <div class="nav-actions">
+          <div class="lang-toggle" role="group" aria-label="Detail Language Switcher">
+            <button type="button" id="btnDetailLangEn" class="lang-btn active">EN</button>
+            <button type="button" id="btnDetailLangId" class="lang-btn">ID</button>
+          </div>
+
+          <a href="https://wa.me/6282232707537?text=Hi%20Eris%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" class="btn btn-emerald btn-sm">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            <span data-i18n="btn_chat_wa">Chat on WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <section class="detail-hero">
+      <div class="container">
+        <div id="detailBadgesRow" style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px;"></div>
+        <h1 id="detailTitle" class="detail-title">Project Title</h1>
+        <p id="detailSubtitle" class="detail-subtitle">Project Subtitle</p>
+        <div id="detailCtaBar" class="detail-cta-bar"></div>
+      </div>
+    </section>
+
+    <main class="container detail-body">
+      <!-- Section 1: App / Bot Screenshots Gallery -->
+      <section class="detail-section-card">
+        <div class="detail-section-head">
+          <div>
+            <span class="eyebrow" data-i18n="detail_ss_eyebrow">Visual Preview</span>
+            <h2 class="detail-section-title" data-i18n="detail_ss_title">App / Bot Screenshots</h2>
+          </div>
+          <span class="tech-tag-inline" data-i18n="detail_ss_hint">Click any image to zoom full-screen</span>
+        </div>
+        <div id="detailScreenshotsGrid" class="ss-grid"></div>
+      </section>
+
+      <!-- Section 2: Usage Demo Video -->
+      <section class="detail-section-card">
+        <div class="detail-section-head">
+          <div>
+            <span class="eyebrow" data-i18n="detail_vid_eyebrow">Walkthrough</span>
+            <h2 class="detail-section-title" data-i18n="detail_vid_title">Usage Demo Video</h2>
+          </div>
+          <label class="upload-label-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+            <span data-i18n="detail_vid_test_btn">Preview Video from Device</span>
+            <input type="file" id="localVideoInput" accept="video/*" style="display:none;" />
+          </label>
+        </div>
+        <div id="detailVideoContainer"></div>
+      </section>
+
+      <!-- Section 3 & 4: System Overview & Key Features -->
+      <div class="detail-two-col">
+        <section class="detail-section-card">
+          <span class="eyebrow" data-i18n="detail_sys_eyebrow">Workflow &amp; Purpose</span>
+          <h2 class="detail-section-title" style="margin-bottom: 12px;" data-i18n="detail_sys_title">System Overview &amp; Workflow</h2>
+          <p id="detailOverviewText" class="card-text" style="margin-top: 0; font-size: 0.94rem;"></p>
+        </section>
+
+        <section class="detail-section-card">
+          <span class="eyebrow" data-i18n="detail_feat_eyebrow">Capabilities</span>
+          <h2 class="detail-section-title" style="margin-bottom: 14px;" data-i18n="detail_feat_title">Key Features</h2>
+          <ul id="detailFeaturesList" class="detail-list"></ul>
+        </section>
+      </div>
+
+      <!-- Section 5: Engineering & Technical Skills Applied -->
+      <section class="detail-section-card">
+        <div class="detail-section-head">
+          <div>
+            <span class="eyebrow" data-i18n="detail_tech_eyebrow">Engineering Breakdown</span>
+            <h2 class="detail-section-title" data-i18n="detail_tech_title">Technical Architecture &amp; Skills Applied</h2>
+          </div>
+          <div id="detailTechPills" class="tag-cloud"></div>
+        </div>
+        <div id="detailSkillsBreakdown" class="pillars-grid" style="margin-top: 8px;"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>Eris</strong> &mdash; <span data-i18n="footer_sub">Android App, AI &amp; Telegram Automation Developer</span>
+        </div>
+        <div class="footer-links">
+          <a href="https://wa.me/6282232707537?text=Hi%20Eris%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" class="btn btn-emerald btn-sm">
+            <span data-i18n="btn_chat_wa">Chat on WhatsApp</span>
+          </a>
+          <a href="mailto:relienzp@gmail.com">relienzp@gmail.com</a>
+        </div>
+      </div>
+    </footer>
+  </div><!-- End #projectDetailView -->
+
+  <!-- Full-Screen Image Lightbox -->
+  <div id="lightboxOverlay" class="lightbox-overlay" role="dialog" aria-modal="true">
+    <img id="lightboxImg" class="lightbox-img" src="" alt="Screenshot Preview" />
+    <div class="lightbox-bar">
+      <span id="lightboxCaption"></span>
+      <button type="button" id="closeLightboxBtn" class="btn btn-outline btn-sm" data-i18n="btn_close">Close</button>
+    </div>
+  </div>
+
   <!-- Visual Confirmation Toast -->
   <div id="toastBanner" class="toast-banner" role="status" aria-live="polite">Copied!</div>
 
   <script>
     (function () {
       var currentLang = "en";
+      var activeProjectSlug = null;
 
       var i18n = {
         en: {
@@ -1551,6 +2023,7 @@
           hero_bio: "I build and publish Android applications on Google Play Store, create AI chatbots and responsive custom websites, and engineer 24/7 automated Telegram bots hosted on Linux VPS servers.",
           btn_chat_wa: "Chat on WhatsApp",
           btn_explore: "Explore Projects",
+          btn_view_details: "View Details",
 
           m1_val: "Play Store",
           m1_lbl: "Published Android Apps",
@@ -1643,6 +2116,26 @@
           btn_send_email: "Send Email",
           btn_copy_email: "Copy Email",
 
+          detail_back: "Back to Portfolio",
+          detail_ss_eyebrow: "Visual Preview",
+          detail_ss_title: "App / Bot Screenshots",
+          detail_ss_hint: "Click any image to zoom full-screen",
+          detail_ss_upload_hint: "Upload image file to your GitHub repo at:",
+          detail_ss_preview_btn: "Preview Photo from Device",
+          detail_vid_eyebrow: "Walkthrough",
+          detail_vid_title: "Usage Demo Video",
+          detail_vid_test_btn: "Preview Video from Device",
+          detail_vid_guide_title: "15–45 Second Screen Recording Demo",
+          detail_vid_guide_desc: "Upload an MP4 screen recording to your GitHub repository at the path below (or preview a video directly from your phone above):",
+          detail_sys_eyebrow: "Workflow & Purpose",
+          detail_sys_title: "System Overview & Workflow",
+          detail_feat_eyebrow: "Capabilities",
+          detail_feat_title: "Key Features",
+          detail_tech_eyebrow: "Engineering Breakdown",
+          detail_tech_title: "Technical Architecture & Skills Applied",
+          detail_order_wa: "Order Similar Project on WhatsApp",
+          btn_close: "Close",
+
           footer_sub: "Android App, AI & Telegram Automation Developer",
           toast_copied: "Copied!",
           toast_brief_copied: "Copied!"
@@ -1657,6 +2150,7 @@
           hero_bio: "Saya membangun dan merilis aplikasi Android di Google Play Store, membuat chatbot AI serta website custom yang responsif, dan merancang bot otomatisasi Telegram 24/7 di server Linux VPS.",
           btn_chat_wa: "Chat di WhatsApp",
           btn_explore: "Lihat Proyek",
+          btn_view_details: "Lihat Selengkapnya",
 
           m1_val: "Play Store",
           m1_lbl: "Aplikasi Android Rilis",
@@ -1749,9 +2243,442 @@
           btn_send_email: "Kirim Email",
           btn_copy_email: "Salin Email",
 
+          detail_back: "Kembali ke Portofolio",
+          detail_ss_eyebrow: "Pratinjau Visual",
+          detail_ss_title: "Screenshot Aplikasi / Bot",
+          detail_ss_hint: "Klik gambar untuk memperbesar layar penuh",
+          detail_ss_upload_hint: "Unggah file gambar ke repository GitHub Anda di lokasi:",
+          detail_ss_preview_btn: "Pratinjau Foto dari Perangkat",
+          detail_vid_eyebrow: "Demo Penggunaan",
+          detail_vid_title: "Video Demo Penggunaan",
+          detail_vid_test_btn: "Pratinjau Video dari Perangkat",
+          detail_vid_guide_title: "Rekaman Layar Penggunaan (15–45 Detik)",
+          detail_vid_guide_desc: "Unggah rekaman layar MP4 ke repository GitHub Anda di lokasi berikut (atau pratinjau langsung video dari HP Anda di atas):",
+          detail_sys_eyebrow: "Alur & Tujuan Sistem",
+          detail_sys_title: "Keterangan & Cara Kerja Sistem",
+          detail_feat_eyebrow: "Kapabilitas Utama",
+          detail_feat_title: "Fitur Utama",
+          detail_tech_eyebrow: "Arsitektur & Keahlian",
+          detail_tech_title: "Keterangan Teknis & Keahlian yang Diterapkan",
+          detail_order_wa: "Pesan Proyek Serupa via WhatsApp",
+          btn_close: "Tutup",
+
           footer_sub: "Developer Aplikasi Android, AI & Otomatisasi Telegram",
           toast_copied: "Tersalin!",
           toast_brief_copied: "Tersalin!"
+        }
+      };
+
+      /* Complete Project Detail Database for all 9 Projects */
+      var projectsData = {
+        "ai-autoscreener": {
+          badgeType: "emerald",
+          badgeEn: "Google Play Store Live",
+          badgeId: "Aktif di Google Play Store",
+          metaTag: "com.sondeloot.autoscreener",
+          titleEn: "AI Auto-Screener",
+          titleId: "AI Auto-Screener",
+          subtitleEn: "Intelligent Android market screening app combining automated scalping radar, whale volume alerts, automated trading plans, and an AI market assistant.",
+          subtitleId: "Aplikasi Android penyaring pasar cerdas yang memadukan radar scalping otomatis, peringatan volume whale, trading plan otomatis, dan asisten pasar AI.",
+          primaryUrl: "https://play.google.com/store/apps/details?id=com.sondeloot.autoscreener",
+          primaryBtnEn: "View on Google Play",
+          primaryBtnId: "Lihat di Google Play",
+          videoPath: "screenshots/autoscreener-demo.mp4",
+          screenshots: [
+            { src: "screenshots/autoscreener-1.jpg", capEn: "Scalping Fast & Whale Alert Radar", capId: "Radar Scalping Fast & Whale Alert" },
+            { src: "screenshots/autoscreener-2.jpg", capEn: "Automated Trading Plan & Risk Levels", capId: "Trading Plan & Manajemen Risiko Otomatis" },
+            { src: "screenshots/autoscreener-3.jpg", capEn: "Real-Time IHSG & Auto Stock Monitoring", capId: "Monitoring IHSG & Radar Saham Real-Time" }
+          ],
+          overviewEn: "AI Auto-Screener is built for retail traders who need fast, objective market filtering without manually checking hundreds of charts. The system scans market momentum, volume spikes, stochastic/RSI indicators, and price action in real time, then presents clear entry zones, take-profit targets, cut-loss boundaries, and an interactive AI assistant chat.",
+          overviewId: "AI Auto-Screener dirancang untuk trader ritel yang membutuhkan penyaringan pasar secara cepat dan objektif tanpa harus memeriksa ratusan grafik secara manual. Sistem memindai momentum pasar, lonjakan volume, indikator Stochastic/RSI, serta pergerakan harga secara real-time, lalu menyajikan area beli (entry), target take profit, batas cut loss, serta asisten chat AI interaktif.",
+          featuresEn: [
+            "Scalping Fast Radar with Whale Alert volume spike detection and momentum scoring",
+            "Automated Trading Plan generator showing Entry Range, Take Profit (Swing/Invest), and Cut Loss discipline",
+            "Real-time IHSG market index chart and automatic stock watchlist synchronization",
+            "Built-in Auto Screener AI assistant for technical indicator and bandarmologi Q&A"
+          ],
+          featuresId: [
+            "Radar Scalping Fast dengan deteksi lonjakan volume Whale Alert dan skor momentum",
+            "Generator Trading Plan otomatis lengkap dengan area beli (Entry), Take Profit, dan batas Cut Loss",
+            "Grafik indeks IHSG real-time dan sinkronisasi radar saham otomatis",
+            "Asisten chat Auto Screener AI untuk tanya jawab indikator teknikal dan analisis pasar"
+          ],
+          techPills: ["Flutter", "Dart", "Firebase", "REST API", "AI Prompt Engineering", "Google Play Console"],
+          skillsEn: [
+            { t: "Flutter & Dart Mobile Engineering", d: "Built responsive dark-mode financial cards, custom interactive bottom sheets, and smooth chart rendering." },
+            { t: "Quantitative Screening Logic", d: "Engineered multi-indicator filtering rules (Stochastic K/D, RSI, Close Power, and Volume Spike ratios)." },
+            { t: "Firebase Cloud & Auth", d: "Integrated cloud backend services, user authentication, and real-time data synchronization." },
+            { t: "Google Play Store Release", d: "Handled signed AAB production builds, store listing assets, and live Play Store deployment." }
+          ],
+          skillsId: [
+            { t: "Rekayasa Mobile Flutter & Dart", d: "Membangun kartu finansial responsif, bottom-sheet interaktif, dan rendering grafik yang ringan." },
+            { t: "Logika Penyaringan Kuantitatif", d: "Merancang aturan filter multi-indikator (Stochastic K/D, RSI, Close Power, dan rasio Volume Spike)." },
+            { t: "Firebase Cloud & Autentikasi", d: "Mengintegrasikan layanan backend cloud, autentikasi akun, dan sinkronisasi data real-time." },
+            { t: "Publikasi Google Play Store", d: "Menangani build produksi AAB bertanda tangan, kepatuhan kebijakan toko, dan rilis aktif di Play Store." }
+          ]
+        },
+        "jagawa-mesh": {
+          badgeType: "blue",
+          badgeEn: "Android App",
+          badgeId: "Aplikasi Android",
+          metaTag: "Flutter • Offline Mesh Network",
+          titleEn: "Jagawa – Offline Mesh Emergency & Survival App",
+          titleId: "Jagawa – Aplikasi Darurat & Survival Offline Mesh",
+          subtitleEn: "Zero-internet disaster communication and survival toolkit powered by Bluetooth & Wi-Fi Direct peer-to-peer mesh networking.",
+          subtitleId: "Aplikasi komunikasi bencana dan survival tanpa internet berbasis jaringan mesh peer-to-peer Bluetooth & Wi-Fi Direct.",
+          primaryUrl: "",
+          primaryBtnEn: "",
+          primaryBtnId: "",
+          videoPath: "screenshots/jagawa-demo.mp4",
+          screenshots: [
+            { src: "screenshots/jagawa-1.jpg", capEn: "Offline Mesh Radar & Peer Discovery", capId: "Radar Mesh Offline & Deteksi Perangkat Terdekat" },
+            { src: "screenshots/jagawa-2.jpg", capEn: "P2P Emergency Chat & Voice Walkie-Talkie", capId: "Chat Darurat P2P & Panggilan Suara Dua Arah" },
+            { src: "screenshots/jagawa-3.jpg", capEn: "Survival Tools, Compass & Quake Alerts", capId: "Alat Survival, Kompas & Peringatan Gempa" }
+          ],
+          overviewEn: "During earthquakes, floods, or cellular blackouts, standard messaging apps stop working. Jagawa turns nearby Android smartphones into an independent local mesh network using Bluetooth and Wi-Fi Direct, allowing survivors and rescue teams to exchange text messages, two-way voice audio, SOS Morse signals, and cached disaster alerts completely offline.",
+          overviewId: "Saat terjadi gempa bumi, banjir, atau pemadaman jaringan seluler, aplikasi pesan biasa tidak dapat digunakan. Jagawa mengubah ponsel Android di sekitar menjadi jaringan mesh lokal mandiri menggunakan Bluetooth dan Wi-Fi Direct, sehingga penyintas dan tim penyelamat dapat bertukar pesan teks, panggilan suara dua arah, sinyal SOS Morse, serta peringatan bencana secara offline sepenuhnya.",
+          featuresEn: [
+            "Zero-internet peer-to-peer discovery and multi-hop message relay via Bluetooth & Wi-Fi Direct",
+            "Two-way local voice communication and group emergency broadcast channel",
+            "Built-in survival kit: digital compass, flashlight SOS Morse transmitter, and emergency checklists",
+            "Cached local earthquake and weather alert feed synced whenever connectivity is available"
+          ],
+          featuresId: [
+            "Deteksi perangkat terdekat dan pengiriman pesan tanpa internet melalui Bluetooth & Wi-Fi Direct",
+            "Komunikasi suara dua arah lokal dan saluran siaran darurat grup",
+            "Perangkat survival bawaan: kompas digital, pemancar senter kode Morse SOS, dan daftar kesiapsiagaan",
+            "Informasi peringatan gempa dan cuaca lokal yang tersimpan otomatis untuk akses offline"
+          ],
+          techPills: ["Flutter", "Dart", "Bluetooth Mesh", "Wi-Fi Direct", "P2P Audio Stream", "Offline SQLite"],
+          skillsEn: [
+            { t: "Peer-to-Peer Mesh Networking", d: "Implemented device discovery, socket handshakes, and offline packet routing over Bluetooth & Wi-Fi Direct." },
+            { t: "Low-Latency Local Audio Streaming", d: "Engineered microphone capture and real-time audio playback across local peer connections." },
+            { t: "Hardware Sensor Integration", d: "Utilized magnetometer compass sensors, camera flash LED hardware control for Morse SOS, and local storage." },
+            { t: "Resilient Offline-First UI", d: "Designed high-contrast emergency interfaces optimized for low battery and stressful field usage." }
+          ],
+          skillsId: [
+            { t: "Jaringan Mesh Peer-to-Peer", d: "Mengimplementasikan pencarian perangkat, koneksi soket, dan perutean paket offline via Bluetooth & Wi-Fi Direct." },
+            { t: "Streaming Audio Lokal Berlatensi Rendah", d: "Merancang perekaman mikrofon dan pemutaran suara real-time antar perangkat lokal." },
+            { t: "Integrasi Sensor Perangkat Keras", d: "Memanfaatkan sensor kompas magnetometer, kontrol lampu flash kamera untuk SOS Morse, dan penyimpanan lokal." },
+            { t: "Antarmuka Tangguh Offline-First", d: "Merancang tampilan darurat kontras tinggi yang hemat baterai dan mudah dioperasikan dalam kondisi darurat." }
+          ]
+        },
+        "personal-finance": {
+          badgeType: "blue",
+          badgeEn: "Android App",
+          badgeId: "Aplikasi Android",
+          metaTag: "Android Studio • Flutter • Local DB",
+          titleEn: "Personal Finance & Expense Tracker",
+          titleId: "Aplikasi Pencatat Keuangan & Pengeluaran",
+          subtitleEn: "Fast, offline-first personal finance manager with multi-wallet balances, debt/receivable tracking, visual donut charts, and PDF export.",
+          subtitleId: "Aplikasi pengelola keuangan pribadi offline-first yang cepat dengan multi-dompet, catatan utang/piutang, grafik donat, dan ekspor PDF.",
+          primaryUrl: "",
+          primaryBtnEn: "",
+          primaryBtnId: "",
+          videoPath: "screenshots/finance-demo.mp4",
+          screenshots: [
+            { src: "screenshots/finance-1.jpg", capEn: "Multi-Wallet Dashboard & Cashflow Summary", capId: "Dashboard Multi-Dompet & Ringkasan Arus Kas" },
+            { src: "screenshots/finance-2.jpg", capEn: "Animated Donut Chart Expense Breakdown", capId: "Analitik Pengeluaran Grafik Donat Animasi" },
+            { src: "screenshots/finance-3.jpg", capEn: "Debt, Receivables & PDF Report Export", capId: "Catatan Utang Piutang & Ekspor Laporan PDF" }
+          ],
+          overviewEn: "Designed for users who want complete privacy and instant speed when recording daily income, expenses, transfers, and personal loans. All financial records are stored locally on the device with structured SQLite persistence, automated recurring bill reminders, and one-tap PDF monthly statement generation.",
+          overviewId: "Dirancang bagi pengguna yang menginginkan privasi penuh dan kecepatan instan saat mencatat pemasukan harian, pengeluaran, transfer antar dompet, serta catatan utang-piutang. Seluruh data keuangan tersimpan aman di perangkat menggunakan database lokal terstruktur, dilengkapi pengingat tagihan rutin dan pembuatan laporan bulanan PDF sekali ketuk.",
+          featuresEn: [
+            "Multi-wallet balance tracking (Cash, Bank Accounts, E-Wallets) with instant inter-wallet transfers",
+            "Dedicated Debt & Receivables ledger with payment history and due-date tracking",
+            "Interactive animated donut charts and monthly income-vs-expense comparisons",
+            "Scheduled recurring bill notifications and formatted PDF report generation"
+          ],
+          featuresId: [
+            "Pelacakan saldo multi-dompet (Tunai, Rekening Bank, E-Wallet) dengan fitur transfer antar dompet",
+            "Buku catatan Utang & Piutang khusus lengkap dengan riwayat cicilan dan jatuh tempo",
+            "Grafik donat animasi interaktif dan perbandingan pemasukan vs pengeluaran bulanan",
+            "Notifikasi pengingat tagihan rutin terjadwal dan ekspor laporan keuangan format PDF"
+          ],
+          techPills: ["Flutter", "Android Studio", "SQLite Local DB", "PDF Generation", "Local Notifications", "Custom Charts"],
+          skillsEn: [
+            { t: "Relational Local Database Design", d: "Structured normalized tables for wallets, categories, transactions, and debt settlements." },
+            { t: "Custom Data Visualization", d: "Built smooth animated donut charts and category progress bars without heavy third-party bloat." },
+            { t: "PDF Document Generation", d: "Engineered client-side PDF report layouts for clean monthly financial summaries." },
+            { t: "Background Reminder Scheduling", d: "Configured reliable local alarm notifications for recurring bills and loan due dates." }
+          ],
+          skillsId: [
+            { t: "Desain Database Lokal Relasional", d: "Menyusun struktur tabel ter normalisasi untuk dompet, kategori, transaksi, dan pelunasan utang." },
+            { t: "Visualisasi Data Kustom", d: "Membangun grafik donat animasi yang halus dan bilah progres kategori tanpa membebani aplikasi." },
+            { t: "Pembuatan Dokumen PDF", d: "Merancang tata letak laporan PDF langsung di perangkat untuk rekap keuangan bulanan yang rapi." },
+            { t: "Penjadwalan Pengingat Latar Belakang", d: "Mengonfigurasi notifikasi lokal yang andal untuk tagihan rutin dan jatuh tempo." }
+          ]
+        },
+        "noblesignal-bot": {
+          badgeType: "emerald",
+          badgeEn: "Live 24/7",
+          badgeId: "Aktif 24/7",
+          metaTag: "@Noblesignal_bot • Python VPS",
+          titleEn: "@Noblesignal_bot — Automated Trading Analysis & Signal Engine",
+          titleId: "@Noblesignal_bot — Bot Asisten Analisa Trading 24/7",
+          subtitleEn: "24/7 automated market analysis assistant for Forex, Crypto, and Commodities featuring multi-timeframe technical analysis, lot calculator, and chart rendering.",
+          subtitleId: "Bot asisten analisa pasar otomatis 24/7 untuk Forex, Kripto, dan Komoditas dengan analisa multi-timeframe, kalkulator lot, dan rendering grafik.",
+          primaryUrl: "https://t.me/Noblesignal_bot",
+          primaryBtnEn: "Open @Noblesignal_bot on Telegram",
+          primaryBtnId: "Buka @Noblesignal_bot di Telegram",
+          videoPath: "screenshots/noblesignal-demo.mp4",
+          screenshots: [
+            { src: "screenshots/noblesignal-1.jpg", capEn: "Automated Multi-Timeframe Signal Alert", capId: "Sinyal Analisa Otomatis Multi-Timeframe" },
+            { src: "screenshots/noblesignal-2.jpg", capEn: "Generated Candlestick & Indicator Chart", capId: "Render Grafik Candlestick & Indikator Otomatis" },
+            { src: "screenshots/noblesignal-3.jpg", capEn: "Risk & Position Lot Size Calculator", capId: "Kalkulator Risiko & Ukuran Lot Otomatis" }
+          ],
+          overviewEn: "Running continuously on a Linux VPS via PM2, @Noblesignal_bot monitors Forex pairs, cryptocurrencies, and commodities around the clock. When high-probability setups align across timeframes and pass economic news filters, the bot renders an annotated chart image and broadcasts structured entry, stop-loss, and take-profit levels directly to subscribers.",
+          overviewId: "Berjalan nonstop 24/7 di server Linux VPS menggunakan PM2, @Noblesignal_bot memantau pasangan Forex, kripto, dan komoditas setiap saat. Ketika peluang teknikal terkonfirmasi di berbagai timeframe dan lolos filter berita ekonomi, bot merender gambar grafik beranotasi lalu mengirimkan level entry, stop-loss, dan take-profit ke pengguna.",
+          featuresEn: [
+            "Automated 24/7 market scanning across Forex, Crypto, and Gold/Commodities",
+            "Server-side candlestick chart rendering with support/resistance and indicator overlays",
+            "Interactive lot-size and risk-management calculator right inside Telegram",
+            "Economic calendar news filter and anti-spam cooldown timer controls"
+          ],
+          featuresId: [
+            "Pemindaian pasar otomatis 24/7 untuk Forex, Kripto, dan Emas/Komoditas",
+            "Rendering grafik candlestick di server lengkap dengan garis support/resistance dan indikator",
+            "Kalkulator ukuran lot dan manajemen risiko interaktif langsung di dalam Telegram",
+            "Filter jadwal berita ekonomi dan pengatur jeda (cooldown) sinyal otomatis"
+          ],
+          techPills: ["Python", "Telegram Bot API", "Linux VPS", "PM2", "Matplotlib / Charting", "Market Data APIs"],
+          skillsEn: [
+            { t: "Asynchronous Python Bot Architecture", d: "Built non-blocking command handlers, inline keyboards, and scheduled market polling workers." },
+            { t: "Server-Side Chart Generation", d: "Automated technical chart image plotting in Python for instant visual delivery in Telegram chats." },
+            { t: "24/7 Linux VPS & PM2 Deployment", d: "Configured process supervision, auto-restart policies, and memory monitoring for uninterrupted uptime." },
+            { t: "Risk & Cooldown State Engine", d: "Implemented per-pair signal cooldowns and dynamic position sizing formulas." }
+          ],
+          skillsId: [
+            { t: "Arsitektur Bot Python Asinkron", d: "Membangun handler perintah non-blocking, tombol inline interaktif, dan worker pemindai pasar terjadwal." },
+            { t: "Generasi Grafik di Sisi Server", d: "Mengotomatiskan pembuatan gambar grafik teknikal di Python untuk dikirim instan ke chat Telegram." },
+            { t: "Deployment Linux VPS & PM2 24/7", d: "Mengonfigurasi manajemen proses, auto-restart otomatis, dan pemantauan memori agar bot aktif nonstop." },
+            { t: "Mesin Manajemen Risiko & Cooldown", d: "Menerapkan jeda sinyal per instrumen serta rumus kalkulasi ukuran lot dinamis." }
+          ]
+        },
+        "bobaaxbot": {
+          badgeType: "emerald",
+          badgeEn: "Live 24/7",
+          badgeId: "Aktif 24/7",
+          metaTag: "@Bobaaxbot • Automated Fulfillment",
+          titleEn: "@Bobaaxbot — Multi-Country Telegram Account Provisioning Bot",
+          titleId: "@Bobaaxbot — Bot Penyedia Akun Telegram Multi-Negara (Noktel)",
+          subtitleEn: "Instant self-service Telegram bot for browsing country availability, checking real-time stock, and automating multi-country account delivery.",
+          subtitleId: "Bot Telegram layanan mandiri instan untuk memilih negara, mengecek stok real-time, dan mengotomatiskan pengiriman akun multi-negara.",
+          primaryUrl: "https://t.me/Bobaaxbot",
+          primaryBtnEn: "Open @Bobaaxbot on Telegram",
+          primaryBtnId: "Buka @Bobaaxbot di Telegram",
+          videoPath: "screenshots/bobaaxbot-demo.mp4",
+          screenshots: [
+            { src: "screenshots/bobaaxbot-1.jpg", capEn: "Country Catalog & Real-Time Stock Menu", capId: "Katalog Negara & Menu Stok Real-Time" },
+            { src: "screenshots/bobaaxbot-2.jpg", capEn: "Automated Order & Verification Code Delivery", capId: "Proses Pesanan & Pengiriman Kode OTP Otomatis" }
+          ],
+          overviewEn: "@Bobaaxbot automates the entire digital fulfillment lifecycle inside Telegram. Users select their desired country code from inline menus, check live availability and pricing, complete their order, and receive account credentials and verification codes automatically without manual admin intervention.",
+          overviewId: "@Bobaaxbot mengotomatiskan seluruh alur pemesanan produk digital langsung di dalam Telegram. Pengguna memilih kode negara melalui menu tombol interaktif, memeriksa ketersediaan stok dan harga secara real-time, menyelesaikan pesanan, dan menerima data akun beserta kode verifikasi secara otomatis tanpa perlu menunggu admin manual.",
+          featuresEn: [
+            "Interactive multi-country catalog with live stock and pricing synchronization",
+            "Automated user balance ledger, top-up verification, and order history tracking",
+            "Instant automated OTP/verification code retrieval and delivery inside chat",
+            "Admin control panel commands for stock management, pricing updates, and user broadcasts"
+          ],
+          featuresId: [
+            "Katalog multi-negara interaktif dengan sinkronisasi stok dan harga real-time",
+            "Sistem saldo pengguna otomatis, verifikasi deposit, dan riwayat transaksi lengkap",
+            "Pengambilan dan pengiriman kode verifikasi/OTP secara instan di dalam chat",
+            "Perintah panel admin untuk manajemen stok, pembaruan harga, dan pengumuman pengguna"
+          ],
+          techPills: ["Python", "Telegram Bot API", "REST API Integration", "SQLite / Database", "Linux VPS", "PM2"],
+          skillsEn: [
+            { t: "External Provider API Integration", d: "Connected third-party provisioning APIs with automated retry handling and status polling." },
+            { t: "Transactional State Machine", d: "Designed safe multi-step order states to prevent duplicate charges or race conditions." },
+            { t: "Interactive Inline Keyboard UX", d: "Crafted paginated country menus and clear one-tap status buttons for effortless mobile navigation." },
+            { t: "24/7 VPS Process Reliability", d: "Deployed on Linux VPS with automated logging and instant crash recovery." }
+          ],
+          skillsId: [
+            { t: "Integrasi API Penyedia Eksternal", d: "Menghubungkan API penyedia layanan pihak ketiga dengan penanganan retry otomatis dan pengecekan status." },
+            { t: "State Machine Transaksi Aman", d: "Merancang tahapan pesanan bertingkat yang aman untuk mencegah pemotongan saldo ganda." },
+            { t: "UX Tombol Inline Interaktif", d: "Membuat menu pilihan negara berhalaman dan tombol cek status sekali ketuk yang nyaman di HP." },
+            { t: "Keandalan Server VPS 24/7", d: "Dijalankan di Linux VPS dengan pencatatan log otomatis dan pemulihan instan." }
+          ]
+        },
+        "forward24jam-bot": {
+          badgeType: "emerald",
+          badgeEn: "Live 24/7",
+          badgeId: "Aktif 24/7",
+          metaTag: "@Forward24jam_Bot • Linux VPS & PM2",
+          titleEn: "@Forward24jam_Bot — 24/7 Auto-Forward & Scheduled Broadcast Engine",
+          titleId: "@Forward24jam_Bot — Bot Auto Forward & Broadcast Terjadwal 24 Jam",
+          subtitleEn: "Continuous 24/7 message forwarding and scheduled multi-group broadcast automation engine running on Linux VPS.",
+          subtitleId: "Mesin otomatisasi penerus pesan dan broadcast terjadwal ke banyak grup/channel secara nonstop 24 jam di Linux VPS.",
+          primaryUrl: "https://t.me/Forward24jam_Bot",
+          primaryBtnEn: "Open @Forward24jam_Bot on Telegram",
+          primaryBtnId: "Buka @Forward24jam_Bot di Telegram",
+          videoPath: "screenshots/forward24jam-demo.mp4",
+          screenshots: [
+            { src: "screenshots/forward24jam-1.jpg", capEn: "Broadcast Schedule & Target Group Manager", capId: "Pengatur Jadwal Broadcast & Target Grup" },
+            { src: "screenshots/forward24jam-2.jpg", capEn: "24/7 Interval & Auto-Forward Status Dashboard", capId: "Dashboard Status Auto-Forward & Interval 24 Jam" }
+          ],
+          overviewEn: "@Forward24jam_Bot eliminates repetitive manual promotion and message relaying on Telegram. Users configure source messages, target groups or channels, custom interval timers, and active schedules—while the VPS background worker executes deliveries reliably 24 hours a day with flood-wait protection.",
+          overviewId: "@Forward24jam_Bot menghilangkan pekerjaan promosi manual yang berulang di Telegram. Pengguna cukup mengatur pesan sumber, daftar grup atau channel tujuan, jeda waktu pengiriman, dan jadwal aktif—sementara worker di server VPS menjalankan pengiriman secara konsisten 24 jam penuh dengan perlindungan anti-spam.",
+          featuresEn: [
+            "Automated 24/7 scheduled message broadcasting across multiple groups and channels",
+            "Customizable delay intervals, active time windows, and start/pause controls",
+            "Built-in Telegram rate-limit (FloodWait) handling to keep accounts safe",
+            "Real-time delivery logs and active job status overview inside the bot"
+          ],
+          featuresId: [
+            "Broadcast pesan terjadwal otomatis 24/7 ke berbagai grup dan channel tujuan",
+            "Pengaturan jeda interval fleksibel, jam aktif, serta tombol mulai/jeda kapan saja",
+            "Penanganan batas kecepatan Telegram (FloodWait) bawaan agar akun tetap aman",
+            "Laporan log pengiriman real-time dan ringkasan jadwal aktif langsung di dalam bot"
+          ],
+          techPills: ["Python", "Telegram API", "Task Scheduler", "Linux VPS", "PM2", "Rate-Limit Guard"],
+          skillsEn: [
+            { t: "Concurrent Background Job Scheduling", d: "Built persistent cron/interval workers capable of running dozens of user broadcast loops simultaneously." },
+            { t: "Telegram FloodWait & Error Resilience", d: "Implemented smart backoff timers and exception handling for uninterrupted 24/7 operation." },
+            { t: "Persistent Job Configuration Storage", d: "Stored schedules, target lists, and message templates safely across server restarts." },
+            { t: "Linux VPS & PM2 Optimization", d: "Tuned memory footprint and process supervision for continuous non-stop execution." }
+          ],
+          skillsId: [
+            { t: "Penjadwalan Tugas Latar Belakang Konkuren", d: "Membangun worker interval persisten yang mampu menjalankan banyak jadwal broadcast secara bersamaan." },
+            { t: "Ketahanan FloodWait & Penanganan Error", d: "Menerapkan jeda otomatis cerdas dan penanganan eksepsi agar operasional 24/7 tidak terhenti." },
+            { t: "Penyimpanan Konfigurasi Jadwal Persisten", d: "Menyimpan jadwal, daftar target, dan template pesan dengan aman meski server restart." },
+            { t: "Optimasi Linux VPS & PM2", d: "Mengoptimalkan penggunaan memori dan pengawasan proses untuk eksekusi nonstop 24 jam." }
+          ]
+        },
+        "fmfbsosmed-bot": {
+          badgeType: "emerald",
+          badgeEn: "Live 24/7",
+          badgeId: "Aktif 24/7",
+          metaTag: "@fmfbsosmedbot • SMM API",
+          titleEn: "@fmfbsosmedbot — Automated Social Media Marketing Bot",
+          titleId: "@fmfbsosmedbot — Bot Otomatisasi Sosial Media Marketing",
+          subtitleEn: "Full-featured Telegram SMM storefront bot with service catalog browsing, automated API order submission, balance tracking, and live order status checks.",
+          subtitleId: "Bot layanan SMM Telegram lengkap dengan katalog layanan, pengiriman pesanan via API otomatis, pelacakan saldo, dan cek status pesanan.",
+          primaryUrl: "https://t.me/fmfbsosmedbot",
+          primaryBtnEn: "Open @fmfbsosmedbot on Telegram",
+          primaryBtnId: "Buka @fmfbsosmedbot di Telegram",
+          videoPath: "screenshots/fmfbsosmed-demo.mp4",
+          screenshots: [
+            { src: "screenshots/fmfbsosmed-1.jpg", capEn: "SMM Service Categories & Pricing Menu", capId: "Kategori Layanan SMM & Daftar Harga" },
+            { src: "screenshots/fmfbsosmed-2.jpg", capEn: "Automated API Order & Status Tracking", capId: "Pemesanan API Otomatis & Cek Status" }
+          ],
+          overviewEn: "@fmfbsosmedbot brings an entire social media marketing panel directly into Telegram. Customers browse categorized services, enter target links and quantities, and submit orders that are forwarded automatically to the SMM provider API with real-time order ID tracking and balance management.",
+          overviewId: "@fmfbsosmedbot menghadirkan seluruh fungsi panel social media marketing langsung ke dalam Telegram. Pelanggan dapat memilih kategori layanan, memasukkan tautan target serta jumlah pesanan, dan sistem langsung meneruskan order ke API penyedia beserta pelacakan status pesanan real-time.",
+          featuresEn: [
+            "Categorized SMM service catalog with dynamic rate calculation per 1,000 quantity",
+            "Automated order submission to upstream SMM provider REST API",
+            "One-tap order status checker (Pending, In Progress, Completed, Partial)",
+            "User wallet balance management and automated transaction receipts"
+          ],
+          featuresId: [
+            "Katalog layanan SMM terkategori dengan kalkulasi harga otomatis sesuai jumlah pesanan",
+            "Pengiriman pesanan otomatis ke REST API penyedia layanan SMM",
+            "Pengecekan status pesanan sekali ketuk (Pending, Diproses, Selesai, Partial)",
+            "Manajemen saldo dompet pengguna dan bukti transaksi otomatis"
+          ],
+          techPills: ["Python", "Telegram Bot API", "SMM REST API", "Database Ledger", "Linux VPS", "PM2"],
+          skillsEn: [
+            { t: "REST API Order & Status Synchronization", d: "Integrated external SMM endpoints for automated order placement and live progress polling." },
+            { t: "Input Validation & Price Calculation", d: "Built min/max quantity guards, URL validation, and precise balance deduction logic." },
+            { t: "Conversational Form Flow", d: "Guided users step-by-step through service selection, target link input, and confirmation." },
+            { t: "24/7 VPS Hosting", d: "Maintained continuous availability on Linux VPS managed via PM2." }
+          ],
+          skillsId: [
+            { t: "Sinkronisasi Order & Status REST API", d: "Mengintegrasikan endpoint SMM eksternal untuk pemesanan otomatis dan pengecekan progres." },
+            { t: "Validasi Input & Kalkulasi Harga", d: "Membangun validasi batas minimum/maksimum pesanan, pengecekan tautan, dan pemotongan saldo akurat." },
+            { t: "Alur Formulir Percakapan Interaktif", d: "Memandu pengguna langkah demi langkah mulai dari pemilihan layanan hingga konfirmasi." },
+            { t: "Hosting VPS 24/7", d: "Menjaga ketersediaan layanan nonstop di Linux VPS yang dikelola dengan PM2." }
+          ]
+        },
+        "ai-booking-bots": {
+          badgeType: "amber",
+          badgeEn: "AI & Booking",
+          badgeId: "AI & Booking",
+          metaTag: "LLM • Telegram & Web Booking",
+          titleEn: "Custom AI Chatbots & Telegram Booking Bots",
+          titleId: "Chatbot AI Custom & Bot Booking Telegram",
+          subtitleEn: "Tailored AI customer support assistants and automated appointment/reservation booking bots connected to your schedule and database.",
+          subtitleId: "Asisten layanan pelanggan berbasis AI dan bot pemesanan/reservasi otomatis yang terhubung langsung ke jadwal dan database bisnis Anda.",
+          primaryUrl: "https://wa.me/6282232707537?text=Hi%20Eris%2C%20I%20would%20like%20to%20request%20a%20custom%20AI%20or%20Telegram%20booking%20bot.",
+          primaryBtnEn: "Request Custom Bot on WhatsApp",
+          primaryBtnId: "Pesan Bot Custom via WhatsApp",
+          videoPath: "screenshots/booking-bot-demo.mp4",
+          screenshots: [
+            { src: "screenshots/booking-1.jpg", capEn: "Interactive Date & Time Slot Selection", capId: "Pemilihan Tanggal & Slot Jam Interaktif" },
+            { src: "screenshots/booking-2.jpg", capEn: "AI FAQ Assistant & Instant Admin Notification", capId: "Asisten AI FAQ & Notifikasi Admin Instan" }
+          ],
+          overviewEn: "Built for clinics, salons, rentals, consultants, and service businesses that want to automate customer inquiries and appointment bookings 24/7. Customers chat naturally with an AI assistant or tap interactive calendar slots on Telegram/Web, preventing double bookings and sending instant confirmations to both client and owner.",
+          overviewId: "Dirancang untuk klinik, salon, rental, konsultan, dan bisnis jasa yang ingin mengotomatiskan pertanyaan pelanggan serta pemesanan jadwal 24/7. Pelanggan dapat bertanya secara alami kepada asisten AI atau memilih slot jadwal interaktif di Telegram/Web, mencegah bentrok jadwal, serta mengirim konfirmasi instan ke pelanggan maupun pemilik usaha.",
+          featuresEn: [
+            "Real-time slot availability checking to prevent overlapping or double bookings",
+            "LLM-powered AI assistant trained on your business services, pricing, and FAQs",
+            "Automated booking confirmations, rescheduling, and reminder alerts",
+            "Instant admin notifications and structured spreadsheet/database logging"
+          ],
+          featuresId: [
+            "Pengecekan ketersediaan slot jadwal real-time untuk mencegah jadwal bentrok",
+            "Asisten AI berbasis LLM yang memahami layanan, daftar harga, dan FAQ bisnis Anda",
+            "Konfirmasi booking otomatis, penjadwalan ulang, dan pengingat sebelum jadwal dimulai",
+            "Notifikasi instan ke admin dan pencatatan otomatis ke spreadsheet atau database"
+          ],
+          techPills: ["Python", "LLM / AI APIs", "Telegram Bot API", "Webhook & REST API", "Database / Sheets", "Linux VPS"],
+          skillsEn: [
+            { t: "Conversational AI & Prompt Design", d: "Configured context-aware LLM assistants with structured tool/function calling for booking actions." },
+            { t: "Scheduling & Conflict-Prevention Logic", d: "Engineered timezone-aware slot validation and automated reminder queues." },
+            { t: "Multi-Channel Integration", d: "Connected Telegram bots, web chat widgets, and admin notification pipelines." },
+            { t: "Custom Business Workflow Automation", d: "Tailored forms, deposit confirmations, and reporting to match exact client operations." }
+          ],
+          skillsId: [
+            { t: "AI Percakapan & Desain Prompt", d: "Mengonfigurasi asisten LLM sadar-konteks dengan pemanggilan fungsi terstruktur untuk aksi booking." },
+            { t: "Logika Penjadwalan & Anti-Bentrok", d: "Merancang validasi slot berbasis zona waktu dan antrean pengingat otomatis." },
+            { t: "Integrasi Multi-Saluran", d: "Menghubungkan bot Telegram, widget chat web, dan jalur notifikasi admin." },
+            { t: "Otomatisasi Alur Bisnis Custom", d: "Menyesuaikan formulir, konfirmasi DP, dan laporan sesuai kebutuhan operasional klien." }
+          ]
+        },
+        "custom-websites": {
+          badgeType: "blue",
+          badgeEn: "Web & Dashboards",
+          badgeId: "Web & Dashboard",
+          metaTag: "HTML • CSS • JavaScript • Responsive UI",
+          titleEn: "Interactive Custom Websites & Web Tools",
+          titleId: "Website Custom Interaktif & Web Tools",
+          subtitleEn: "Modern, fast-loading responsive websites, landing pages, digital invitations, and browser-based productivity tools built to convert visitors.",
+          subtitleId: "Website responsif modern yang cepat dimuat, landing page bisnis, undangan digital, dan perangkat web interaktif untuk meningkatkan konversi.",
+          primaryUrl: "https://wa.me/6282232707537?text=Hi%20Eris%2C%20I%20would%20like%20to%20request%20a%20custom%20website.",
+          primaryBtnEn: "Request Custom Website on WhatsApp",
+          primaryBtnId: "Pesan Website Custom via WhatsApp",
+          videoPath: "screenshots/websites-demo.mp4",
+          screenshots: [
+            { src: "screenshots/website-1.jpg", capEn: "Responsive Landing Page & Lead Capture", capId: "Landing Page Responsif & Formulir Kontak" },
+            { src: "screenshots/website-2.jpg", capEn: "Interactive Web Dashboard & Custom UI", capId: "Dashboard Web Interaktif & UI Kustom" }
+          ],
+          overviewEn: "From sleek business landing pages and interactive portfolios to custom web calculators, RSVP systems, and admin dashboards, every website is crafted with clean responsive layouts, fast load speeds on mobile data, and direct WhatsApp/API lead integrations.",
+          overviewId: "Mulai dari landing page bisnis modern dan portofolio interaktif hingga kalkulator web kustom, sistem RSVP digital, dan dashboard admin—setiap website dirancang dengan tata letak responsif yang rapi, kecepatan muat tinggi di jaringan seluler, serta integrasi langsung ke WhatsApp atau API.",
+          featuresEn: [
+            "Mobile-first responsive design that adapts smoothly across smartphones, tablets, and desktops",
+            "Interactive UI components, bilingual support, calculators, and custom animations",
+            "Direct WhatsApp, Email, and REST API form integrations for instant customer leads",
+            "Lightweight, SEO-friendly code ready for GitHub Pages, Vercel, or Linux VPS hosting"
+          ],
+          featuresId: [
+            "Desain responsif mobile-first yang tampil rapi di smartphone, tablet, maupun desktop",
+            "Komponen UI interaktif, dukungan multi-bahasa, kalkulator, dan animasi halus",
+            "Integrasi formulir langsung ke WhatsApp, Email, dan REST API untuk menjaring klien",
+            "Kode ringan dan ramah SEO yang siap di-hosting di GitHub Pages, Vercel, maupun VPS"
+          ],
+          techPills: ["HTML5", "Modern CSS3", "Vanilla JavaScript", "REST APIs", "Responsive UX", "GitHub Pages / VPS"],
+          skillsEn: [
+            { t: "Responsive Front-End Architecture", d: "Built fluid grid systems, accessible typography, and touch-friendly mobile interactions." },
+            { t: "Interactive JavaScript Engineering", d: "Developed client-side state management, dynamic filtering, bilingual switchers, and form builders." },
+            { t: "Performance & Zero-Bloat Optimization", d: "Engineered fast-loading pages with minimal dependencies for instant mobile rendering." },
+            { t: "Deployment & SSL Hosting Setup", d: "Configured live deployments on GitHub Pages and Linux VPS web servers." }
+          ],
+          skillsId: [
+            { t: "Arsitektur Front-End Responsif", d: "Membangun sistem grid fleksibel, tipografi yang nyaman dibaca, dan interaksi sentuh ramah mobile." },
+            { t: "Rekayasa JavaScript Interaktif", d: "Mengembangkan manajemen state di browser, filter dinamis, sakelar multi-bahasa, dan pembuat formulir." },
+            { t: "Optimasi Performa Tanpa Beban Berlebih", d: "Merancang halaman ringan berkecepatan tinggi agar terbuka instan di koneksi seluler." },
+            { t: "Deployment & Konfigurasi Hosting SSL", d: "Menyiapkan publikasi langsung di GitHub Pages maupun web server Linux VPS." }
+          ]
         }
       };
 
@@ -1798,19 +2725,267 @@
       }
       setTimeout(tickTyping, 950);
 
-      // Language Switcher
+      // Render Dedicated Full-Page Project Detail View
+      function renderProjectDetail(slug) {
+        var proj = projectsData[slug];
+        if (!proj) return false;
+
+        activeProjectSlug = slug;
+        document.getElementById("portfolioHomeView").style.display = "none";
+        document.getElementById("projectDetailView").style.display = "block";
+
+        var isId = currentLang === "id";
+        var title = isId ? proj.titleId : proj.titleEn;
+        var subtitle = isId ? proj.subtitleId : proj.subtitleEn;
+        var badgeText = isId ? proj.badgeId : proj.badgeEn;
+        var primaryBtnText = isId ? proj.primaryBtnId : proj.primaryBtnEn;
+
+        document.title = title + " — Eris Portfolio";
+        document.getElementById("detailTitle").textContent = title;
+        document.getElementById("detailSubtitle").textContent = subtitle;
+
+        // Badges Row
+        var badgeClass = proj.badgeType === "emerald" ? "badge-emerald" : (proj.badgeType === "amber" ? "badge-amber" : "badge-blue");
+        var dotHtml = proj.badgeType === "emerald" ? '<span class="live-dot"></span>' : "";
+        document.getElementById("detailBadgesRow").innerHTML =
+          '<span class="badge ' + badgeClass + '">' + dotHtml + '<span>' + badgeText + '</span></span>' +
+          '<span class="tech-tag-inline">' + proj.metaTag + '</span>';
+
+        // Action Buttons Row
+        var waMsg = isId
+          ? "Halo Eris, saya baru melihat detail proyek *" + title + "* di portofolio Anda dan tertarik membuat proyek serupa."
+          : "Hi Eris, I just viewed the *" + title + "* project details on your portfolio and would like to order a similar project.";
+        var waOrderHref = "https://wa.me/6282232707537?text=" + encodeURIComponent(waMsg);
+
+        var ctaHtml = "";
+        if (proj.primaryUrl && primaryBtnText) {
+          var isInternalWa = proj.primaryUrl.indexOf("wa.me") !== -1;
+          if (!isInternalWa) {
+            ctaHtml += '<a href="' + proj.primaryUrl + '" target="_blank" rel="noopener noreferrer" class="btn btn-primary">' +
+              '<span>' + primaryBtnText + '</span>' +
+              '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>' +
+              '</a>';
+          }
+        }
+        ctaHtml += '<a href="' + waOrderHref + '" target="_blank" rel="noopener noreferrer" class="btn btn-emerald">' +
+          '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>' +
+          '<span>' + i18n[currentLang].detail_order_wa + '</span>' +
+          '</a>';
+        document.getElementById("detailCtaBar").innerHTML = ctaHtml;
+
+        // Section 1: Screenshots Gallery with graceful fallback + device preview
+        var ssGrid = document.getElementById("detailScreenshotsGrid");
+        ssGrid.innerHTML = "";
+        for (var s = 0; s < proj.screenshots.length; s++) {
+          (function (shot, idx) {
+            var cap = isId ? shot.capId : shot.capEn;
+            var card = document.createElement("div");
+            card.className = "ss-card";
+
+            var mediaBox = document.createElement("div");
+            mediaBox.className = "ss-media-box";
+
+            var img = document.createElement("img");
+            img.src = shot.src;
+            img.alt = cap;
+            img.addEventListener("click", function () {
+              openLightbox(img.src, cap);
+            });
+
+            var fallback = document.createElement("div");
+            fallback.className = "ss-fallback";
+            fallback.style.display = "none";
+            fallback.innerHTML =
+              '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>' +
+              '<div style="font-size:0.82rem;font-weight:700;color:#0F172A;">' + cap + '</div>' +
+              '<div style="font-size:0.75rem;">' + i18n[currentLang].detail_ss_upload_hint + '</div>' +
+              '<div class="ss-path-code">' + shot.src + '</div>';
+
+            img.addEventListener("error", function () {
+              img.style.display = "none";
+              fallback.style.display = "flex";
+            });
+
+            mediaBox.appendChild(img);
+            mediaBox.appendChild(fallback);
+
+            var capBar = document.createElement("div");
+            capBar.className = "ss-caption-bar";
+
+            var capText = document.createElement("span");
+            capText.className = "ss-caption-text";
+            capText.textContent = cap;
+
+            var uploadLabel = document.createElement("label");
+            uploadLabel.className = "upload-label-btn";
+            uploadLabel.innerHTML =
+              '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>' +
+              '<span>' + i18n[currentLang].detail_ss_preview_btn + '</span>';
+
+            var fileInput = document.createElement("input");
+            fileInput.type = "file";
+            fileInput.accept = "image/*";
+            fileInput.style.display = "none";
+            fileInput.addEventListener("change", function (e) {
+              var file = e.target.files && e.target.files[0];
+              if (!file) return;
+              var reader = new FileReader();
+              reader.onload = function (ev) {
+                img.src = ev.target.result;
+                img.style.display = "block";
+                fallback.style.display = "none";
+              };
+              reader.readAsDataURL(file);
+            });
+            uploadLabel.appendChild(fileInput);
+
+            capBar.appendChild(capText);
+            capBar.appendChild(uploadLabel);
+
+            card.appendChild(mediaBox);
+            card.appendChild(capBar);
+            ssGrid.appendChild(card);
+          })(proj.screenshots[s], s);
+        }
+
+        // Section 2: Usage Demo Video (Auto-detects GitHub MP4 or shows neat upload path guide)
+        var vidContainer = document.getElementById("detailVideoContainer");
+        vidContainer.innerHTML = "";
+        var videoPlayerWrap = document.createElement("div");
+        videoPlayerWrap.className = "video-player-wrap";
+        videoPlayerWrap.style.display = "none";
+
+        var videoEl = document.createElement("video");
+        videoEl.controls = true;
+        videoEl.playsInline = true;
+        videoEl.preload = "metadata";
+        videoEl.src = proj.videoPath;
+
+        var vidPlaceholder = document.createElement("div");
+        vidPlaceholder.className = "video-box";
+        vidPlaceholder.innerHTML =
+          '<div style="display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:12px;background:#EFF6FF;color:#2563EB;margin-bottom:10px;">' +
+          '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>' +
+          '</div>' +
+          '<div style="font-size:0.96rem;font-weight:800;color:#0F172A;">' + i18n[currentLang].detail_vid_guide_title + '</div>' +
+          '<p style="font-size:0.85rem;color:#475569;max-width:560px;margin:6px auto 12px;">' + i18n[currentLang].detail_vid_guide_desc + '</p>' +
+          '<span class="ss-path-code">' + proj.videoPath + '</span>';
+
+        videoEl.addEventListener("loadeddata", function () {
+          vidPlaceholder.style.display = "none";
+          videoPlayerWrap.style.display = "block";
+        });
+        videoEl.addEventListener("error", function () {
+          videoPlayerWrap.style.display = "none";
+          vidPlaceholder.style.display = "block";
+        });
+
+        videoPlayerWrap.appendChild(videoEl);
+        vidContainer.appendChild(videoPlayerWrap);
+        vidContainer.appendChild(vidPlaceholder);
+
+        // Local video preview handler
+        var localVidInput = document.getElementById("localVideoInput");
+        localVidInput.onchange = function (e) {
+          var vFile = e.target.files && e.target.files[0];
+          if (!vFile) return;
+          var objUrl = URL.createObjectURL(vFile);
+          videoEl.src = objUrl;
+          vidPlaceholder.style.display = "none";
+          videoPlayerWrap.style.display = "block";
+        };
+
+        // Section 3: System Overview
+        document.getElementById("detailOverviewText").textContent = isId ? proj.overviewId : proj.overviewEn;
+
+        // Section 4: Key Features
+        var featList = document.getElementById("detailFeaturesList");
+        featList.innerHTML = "";
+        var feats = isId ? proj.featuresId : proj.featuresEn;
+        for (var f = 0; f < feats.length; f++) {
+          var li = document.createElement("li");
+          li.innerHTML =
+            '<span class="check-badge" aria-hidden="true">' +
+            '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' +
+            '</span>' +
+            '<span>' + feats[f] + '</span>';
+          featList.appendChild(li);
+        }
+
+        // Section 5: Technical Architecture & Skills Applied
+        var techPillsEl = document.getElementById("detailTechPills");
+        techPillsEl.innerHTML = "";
+        for (var p = 0; p < proj.techPills.length; p++) {
+          var pill = document.createElement("span");
+          pill.className = p % 2 === 0 ? "skill-pill accent-blue" : "skill-pill";
+          pill.textContent = proj.techPills[p];
+          techPillsEl.appendChild(pill);
+        }
+
+        var skillsGrid = document.getElementById("detailSkillsBreakdown");
+        skillsGrid.innerHTML = "";
+        var skList = isId ? proj.skillsId : proj.skillsEn;
+        for (var k = 0; k < skList.length; k++) {
+          var skBox = document.createElement("div");
+          skBox.className = "skill-detail-item";
+          skBox.innerHTML =
+            '<div class="skill-detail-title">' + skList[k].t + '</div>' +
+            '<div class="skill-detail-desc">' + skList[k].d + '</div>';
+          skillsGrid.appendChild(skBox);
+        }
+
+        return true;
+      }
+
+      // Lightbox Helpers
+      function openLightbox(src, caption) {
+        var overlay = document.getElementById("lightboxOverlay");
+        document.getElementById("lightboxImg").src = src;
+        document.getElementById("lightboxCaption").textContent = caption || "";
+        overlay.classList.add("open");
+      }
+
+      document.getElementById("closeLightboxBtn").addEventListener("click", function () {
+        document.getElementById("lightboxOverlay").classList.remove("open");
+      });
+      document.getElementById("lightboxOverlay").addEventListener("click", function (e) {
+        if (e.target === this) {
+          this.classList.remove("open");
+        }
+      });
+
+      // Back to Portfolio button (clean URL navigation)
+      document.getElementById("backToPortfolioBtn").addEventListener("click", function (e) {
+        e.preventDefault();
+        var cleanUrl = window.location.pathname;
+        window.history.replaceState({}, "", cleanUrl);
+        activeProjectSlug = null;
+        document.getElementById("projectDetailView").style.display = "none";
+        document.getElementById("portfolioHomeView").style.display = "block";
+        document.title = "Eris — Android App, AI & Telegram Automation Developer";
+        window.scrollTo(0, 0);
+      });
+
+      // Language Switcher (syncs both Home and Detail views)
       function applyLanguage(lang) {
         currentLang = lang;
         document.documentElement.lang = lang;
 
-        var btnEn = document.getElementById("btnLangEn");
-        var btnId = document.getElementById("btnLangId");
-        if (lang === "en") {
-          btnEn.classList.add("active");
-          btnId.classList.remove("active");
-        } else {
-          btnId.classList.add("active");
-          btnEn.classList.remove("active");
+        var togglePairs = [
+          [document.getElementById("btnLangEn"), document.getElementById("btnLangId")],
+          [document.getElementById("btnDetailLangEn"), document.getElementById("btnDetailLangId")]
+        ];
+        for (var p = 0; p < togglePairs.length; p++) {
+          var bEn = togglePairs[p][0];
+          var bId = togglePairs[p][1];
+          if (!bEn || !bId) continue;
+          if (lang === "en") {
+            bEn.classList.add("active");
+            bId.classList.remove("active");
+          } else {
+            bId.classList.add("active");
+            bEn.classList.remove("active");
+          }
         }
 
         var dict = i18n[lang];
@@ -1826,12 +3001,22 @@
         if (notesEl) {
           notesEl.placeholder = dict.brief_placeholder;
         }
+
+        if (activeProjectSlug) {
+          renderProjectDetail(activeProjectSlug);
+        }
       }
 
       document.getElementById("btnLangEn").addEventListener("click", function () {
         applyLanguage("en");
       });
       document.getElementById("btnLangId").addEventListener("click", function () {
+        applyLanguage("id");
+      });
+      document.getElementById("btnDetailLangEn").addEventListener("click", function () {
+        applyLanguage("en");
+      });
+      document.getElementById("btnDetailLangId").addEventListener("click", function () {
         applyLanguage("id");
       });
 
@@ -1956,6 +3141,13 @@
         }
         document.body.removeChild(tempArea);
       });
+
+      // Route Check on Page Load (?project=<slug>)
+      var urlParams = new URLSearchParams(window.location.search);
+      var requestedSlug = urlParams.get("project");
+      if (requestedSlug && projectsData[requestedSlug]) {
+        renderProjectDetail(requestedSlug);
+      }
     })();
   </script>
 </body>
